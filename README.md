@@ -1,72 +1,72 @@
-# Desenfoque gaussiano: Blood vs C vs Rust
+# Gaussian blur: Blood vs C vs Rust
 
-Benchmark del 29-12-2026. Pregunta: ¿las ganancias que publica Blood vienen del lenguaje, o de reescribir desde cero, hacer menos trabajo y compilar con otros flags?
+Benchmark run on 2026-12-29. Question: do the speedups Blood publishes come from the language, or from rewriting from scratch, doing less work and compiling with different flags?
 
-## Resultado
+## Result
 
-Mediana de 12 vueltas, en ms, suma de 4 imágenes (16,1 MP). Menos es mejor.
+Median of 12 rounds, in ms, summed over 4 images (16.1 MP). Lower is better.
 
-| Ronda | Medida | C | Rust | Blood |
+| Round | Measurement | C | Rust | Blood |
 |---|---|--:|--:|--:|
-| 1. Como lo haría cualquiera | Kernel | 3337 | **1855** | 7042 |
-| | Proceso completo | 10395 | **2572** | 8635 |
-| 2. Mismos flags (x86-64-v3) | Kernel | 2801 | **1212** | 7042 |
-| | Proceso completo | 10053 | **1825** | 8635 |
-| 3. Misma reescritura | Kernel | 191 | **186** | 228 |
-| | Proceso completo | 1138 | **1113** | 1190 |
+| 1. As anyone would write it | Kernel | 3337 | **1855** | 7042 |
+| | Full process | 10395 | **2572** | 8635 |
+| 2. Same flags (x86-64-v3) | Kernel | 2801 | **1212** | 7042 |
+| | Full process | 10053 | **1825** | 8635 |
+| 3. Same rewrite | Kernel | 191 | **186** | 228 |
+| | Full process | 1138 | **1113** | 1190 |
 
-Con el mismo diseño y los mismos flags, C y Rust empatan. Blood queda un 20 % por detrás de C en el kernel y un 5 % en el proceso completo; ese 5 % está dentro del ruido.
+With the same design and the same flags, C and Rust tie. Blood is 20% behind C in the kernel and 5% behind in the full process; that 5% is within the noise.
 
-Tablas completas (p95, desviación, controles, memoria, binarios): [results/summary.md](results/summary.md).
+Full tables (p95, standard deviation, controls, memory, binaries): [results/summary.md](results/summary.md).
 
-## Qué explica cada diferencia
+## What explains each difference
 
-- **Reescribir es lo que más pesa.** Con los mismos flags, el kernel de C pasa de 2801 a 191 ms (14,7×), el de Rust de 1212 a 186 (6,5×) y el de Blood de 7042 a 228 (31×). La reescritura usa punto fijo de 16 bits, SIMD explícito, simetría del filtro y una sola fila temporal.
-- **Hacer menos trabajo pesa mucho en el PNG.** Bajar zlib a nivel 1 en C reduce el proceso de 10053 a 5005 ms, a cambio de ficheros un 34 % mayores. La reescritura también comprime menos: 12,6 MB frente a 8,8 MB de libpng.
-- **Los flags pesan menos de lo que decía la tesis.** AVX2 reduce el kernel un 16 % en C (código simple) y un 35 % en Rust. En Blood reescrito, con SIMD explícito, lo reduce a la mitad (470 → 228 ms). En el bucle simple de Blood la diferencia (6 %) está dentro del ruido.
-- **El bucle simple de Blood es lento.** Es 2,5× más lento que el de C con los mismos flags. El mismo bucle en Rust seguro también lo es (2,2×). Quitar la comprobación de desbordamiento en Blood baja de 750 a 631 ms en una imagen. El resto probablemente son las comprobaciones de límites y la vectorización que impiden, pero no lo he aislado.
+- **Rewriting matters most.** With the same flags, the C kernel goes from 2801 to 191 ms (14.7×), the Rust one from 1212 to 186 (6.5×) and the Blood one from 7042 to 228 (31×). The rewrite uses 16-bit fixed point, explicit SIMD, filter symmetry and a single temporary row.
+- **Doing less work matters a lot for PNG.** Lowering zlib to level 1 in C cuts the process from 10053 to 5005 ms, at the cost of files 34% larger. The rewrite also compresses less: 12.6 MB versus 8.8 MB for libpng.
+- **Flags matter less than the thesis claimed.** AVX2 cuts the kernel time by 16% in C (simple code) and by 35% in Rust. In the Blood rewrite, with explicit SIMD, it halves it (470 → 228 ms). In Blood's simple loop the difference (6%) is within the noise.
+- **Blood's simple loop is slow.** It is 2.5× slower than the C one with the same flags. The same loop in safe Rust is slow too (2.2×). Removing the overflow check in Blood brings it from 750 down to 631 ms on one image. The rest is probably bounds checks and the vectorization they prevent, but I have not isolated it.
 
-## Lo que contradice o matiza la tesis
+## What contradicts or qualifies the thesis
 
-- **La biblioteca PNG de Blood es muy buena.** Lee en 115 ms, frente a 489 de libpng y 285 del crate `image`. Escribe en 1181 ms frente a 6579 de libpng, y sus ficheros son un 11 % menores: ahí no gana por comprimir menos. Es código nuevo con SIMD, así que encaja con «gana la reescritura», pero el mérito es real. Rust escribe más rápido (299 ms) con ficheros un 57 % mayores.
-- **En las rondas 1 y 2 Blood no gana a Rust.** No trae desenfoque y hay que escribirlo; Rust usa uno ya optimizado por otros. Esas rondas comparan ecosistemas, no lenguajes.
-- **Este benchmark no reproduce ninguna cifra publicada por Blood** (grep, JSON, zlib…). Muestra que el mecanismo existe en este caso; no demuestra que explique aquellas.
+- **Blood's PNG library is very good.** It reads in 115 ms, versus 489 for libpng and 285 for the `image` crate. It writes in 1181 ms versus 6579 for libpng, and its files are 11% smaller: it does not win there by compressing less. It is new code with SIMD, so it fits "the rewrite wins", but the merit is real. Rust writes faster (299 ms) with files 57% larger.
+- **In rounds 1 and 2 Blood does not beat Rust.** It ships no blur, so you have to write one; Rust uses one already optimized by others. Those rounds compare ecosystems, not languages.
+- **This benchmark does not reproduce any figure published by Blood** (grep, JSON, zlib…). It shows that the mechanism exists in this case; it does not prove that it explains those figures.
 
-## Método
+## Method
 
-- **Filtro:** gaussiano separable, sigma 5, 31 muestras, borde replicado, cuatro canales RGBA independientes (sin premultiplicar alfa). Son los parámetros que deriva el crate `image` para esa sigma.
-- **Imágenes:** 50 PNG sintéticos generados con semilla fija (`scripts/gen_images.py`): 34 de 1080p, 11 de 1440p y 5 de 4K; la mitad con alfa. Imitan fotos (ruido fractal con grano) e interfaces; no son fotos reales.
-- **Equivalencia:** las 50 imágenes pasan por todas las variantes. La diferencia máxima es de 1 nivel sobre 255. Las reescrituras de C, Rust y Blood generan PNG idénticos byte a byte ([results/verify.txt](results/verify.txt)).
-- **Tiempos:** se cronometran 4 de las 50 imágenes (00, 01, 39 y 46: dos de 1080p, una de 1440p y una de 4K, dos con alfa) para poder repetir. Hay una vuelta de calentamiento y 12 medidas, en orden aleatorio con semilla fija, con el proceso fijado a un núcleo. La salida va a memoria (`/dev/shm`).
-- **Kernel:** imagen ya decodificada, con una pasada previa de calentamiento. **Proceso completo:** desde que arranca el programa hasta que termina.
-- **Ronda 1:** C `-O3`, Rust `--release`, Blood `--release`. **Ronda 2:** C y Rust con x86-64-v3. **Ronda 3:** reescritura, con v3.
-- **Blood es el mismo binario en las rondas 1 y 2.** Por defecto ya compila con `-O3 -march=x86-64-v3`; lo confirman los flags que guarda en su IR (`results/versions.txt`).
+- **Filter:** separable Gaussian, sigma 5, 31 taps, replicated edges, four independent RGBA channels (alpha not premultiplied). These are the parameters the `image` crate derives for that sigma.
+- **Images:** 50 synthetic PNGs generated with a fixed seed (`scripts/gen_images.py`): 34 at 1080p, 11 at 1440p and 5 at 4K; half of them with alpha. They imitate photos (fractal noise with grain) and user interfaces; they are not real photos.
+- **Equivalence:** all 50 images go through every variant. The maximum difference is 1 level out of 255. The C, Rust and Blood rewrites produce byte-for-byte identical PNGs ([results/verify.txt](results/verify.txt)).
+- **Timing:** 4 of the 50 images are timed (00, 01, 39 and 46: two at 1080p, one at 1440p and one at 4K, two with alpha) so that runs can be repeated. There is one warm-up round and 12 measurements, in random order with a fixed seed, with the process pinned to one core. Output goes to memory (`/dev/shm`).
+- **Kernel:** image already decoded, with one prior warm-up pass. **Full process:** from program start to exit.
+- **Round 1:** C `-O3`, Rust `--release`, Blood `--release`. **Round 2:** C and Rust with x86-64-v3. **Round 3:** rewrite, with v3.
+- **Blood is the same binary in rounds 1 and 2.** It already compiles with `-O3 -march=x86-64-v3` by default; the flags it stores in its IR confirm this (`results/versions.txt`).
 
-## Entorno
+## Environment
 
-Droplet de DigitalOcean, 4 vCPU compartidas (DO-Regular, 2,0 GHz, AVX2), 7,8 GB de RAM, Ubuntu 24.04.5.
-Blood 0.0.26 (pre-alpha, `#9278c48e`), Rust 1.101.0, clang 21.1.8, libpng 1.6.43, zlib 1.3, crate `image` 0.25.10. Detalle en [results/versions.txt](results/versions.txt).
+DigitalOcean droplet, 4 shared vCPUs (DO-Regular, 2.0 GHz, AVX2), 7.8 GB of RAM, Ubuntu 24.04.5.
+Blood 0.0.26 (pre-alpha, `#9278c48e`), Rust 1.101.0, clang 21.1.8, libpng 1.6.43, zlib 1.3, `image` crate 0.25.10. Details in [results/versions.txt](results/versions.txt).
 
-## Límites
+## Limitations
 
-- **Ruido:** la CPU es compartida. El coeficiente de variación mediano es del 7 % y el máximo del 12 %. No saques conclusiones de diferencias menores del 10 %.
-- **Proceso de fondo:** durante la medida un `pgrep` cada 5 s vigilaba el final, sin fijar a núcleo; su efecto debería ser mínimo.
-- **libpng y zlib son los paquetes de Ubuntu** en las dos primeras rondas; los flags de la ronda 2 solo afectan al código propio de C.
-- **Todos trabajan en RGBA en memoria,** también con imágenes sin alfa. Eso perjudica un poco a C y Rust, que podrían usar tres canales.
-- **Reescrituras:** el diseño se escribió primero en C y se portó a Rust y Blood. El kernel de Blood necesitó dos ajustes para no salir perjudicado (de unos 57 a unos 27 ms por imagen de 1080p): recortar las filas para eliminar comprobaciones y empaquetar bytes con `swizzle`. C y Rust no se ajustaron.
-- **Seguridad:** el kernel de Blood no usa `unsafe`. El de Rust lo usa para el SIMD y el de C no comprueba nada.
-- **Compilación:** los 135 s de Rust incluyen todas las dependencias por defecto del crate `image`. Se midió una sola vez.
+- **Noise:** the CPU is shared. The median coefficient of variation is 7% and the maximum is 12%. Do not draw conclusions from differences under 10%.
+- **Background process:** during the measurement a `pgrep` every 5 s watched for the end, not pinned to a core; its effect should be minimal.
+- **libpng and zlib are the Ubuntu packages** in the first two rounds; the round 2 flags only affect the C code in this repo.
+- **Everything works in RGBA in memory,** even for images without alpha. That slightly penalizes C and Rust, which could use three channels.
+- **Rewrites:** the design was written in C first and ported to Rust and Blood. The Blood kernel needed two adjustments so as not to be put at a disadvantage (from about 57 to about 27 ms per 1080p image): slicing the rows to eliminate checks and packing bytes with `swizzle`. C and Rust were not tuned.
+- **Safety:** the Blood kernel does not use `unsafe`. The Rust one uses it for SIMD and the C one checks nothing.
+- **Compilation:** Rust's 135 s include all the default dependencies of the `image` crate. It was measured only once.
 
-## Reproducir
+## Reproducing
 
 ```sh
-./run.sh root@HOST   # sincroniza por SSH, ejecuta todo y trae results/
-./run.sh             # en la propia máquina Linux x86-64
-scripts/control_overflow.sh   # control de desbordamiento, después de compilar
+./run.sh root@HOST   # syncs over SSH, runs everything and brings back results/
+./run.sh             # on the Linux x86-64 machine itself
+scripts/control_overflow.sh   # overflow control, after building
 ```
 
-Instala paquetes con apt, así que usa una máquina desechable. La medición tarda unos 30 minutos; con preparación, compilación y verificación, bastante más.
+It installs packages with apt, so use a disposable machine. The measurement takes about 30 minutes; with setup, compilation and verification, considerably longer.
 
-## Carpetas
+## Folders
 
-`c/`, `rust-simple/`, `rust-rewrite/`, `blood-simple/`, `blood-rewrite/`: código. `controls/`: control de desbordamiento. `scripts/`: preparación, compilación, verificación, medida e informe. `results/`: datos crudos (CSV y JSON) y resumen.
+`c/`, `rust-simple/`, `rust-rewrite/`, `blood-simple/`, `blood-rewrite/`: code. `controls/`: overflow control. `scripts/`: setup, build, verification, measurement and report. `results/`: raw data (CSV and JSON) and summary.
