@@ -1,0 +1,6 @@
+Package {
+    name: "simple"
+    version: "0.1.0"
+    entry: "simple.main"
+    deps: [Dep { name: "image", source: .Blood }]
+}

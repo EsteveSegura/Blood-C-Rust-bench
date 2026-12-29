@@ -1,0 +1,3502 @@
+[
+ {
+  "imagen": "00_photo_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1164598
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 3.375771604938272e-06,
+   "pct_distintos": 0.0003375771604938272,
+   "bytes_png": 1164602
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.10857124485596707,
+   "pct_distintos": 10.857124485596707,
+   "bytes_png": 1649262
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.10857124485596707,
+   "pct_distintos": 10.857124485596707,
+   "bytes_png": 1649262
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1646918
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 9.645061728395062e-07,
+   "pct_distintos": 9.645061728395063e-05,
+   "bytes_png": 1039194
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 9.645061728395062e-07,
+   "pct_distintos": 9.645061728395063e-05,
+   "bytes_png": 1039194
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0011175411522633745,
+   "pct_distintos": 0.11175411522633745,
+   "bytes_png": 1606525
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0011175411522633745,
+   "pct_distintos": 0.11175411522633745,
+   "bytes_png": 1606525
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0011175411522633745,
+   "pct_distintos": 0.11175411522633745,
+   "bytes_png": 1606525
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0011175411522633745,
+   "pct_distintos": 0.11175411522633745,
+   "bytes_png": 1606525
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "01_photo_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1429716
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 3.375771604938272e-06,
+   "pct_distintos": 0.0003375771604938272,
+   "bytes_png": 1429709
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08184702932098765,
+   "pct_distintos": 8.184702932098766,
+   "bytes_png": 2033644
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08184702932098765,
+   "pct_distintos": 8.184702932098766,
+   "bytes_png": 2033644
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2034531
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 7.233796296296296e-07,
+   "pct_distintos": 7.233796296296296e-05,
+   "bytes_png": 1270589
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 7.233796296296296e-07,
+   "pct_distintos": 7.233796296296296e-05,
+   "bytes_png": 1270589
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0009447337962962963,
+   "pct_distintos": 0.09447337962962962,
+   "bytes_png": 2041595
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0009447337962962963,
+   "pct_distintos": 0.09447337962962962,
+   "bytes_png": 2041595
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0009447337962962963,
+   "pct_distintos": 0.09447337962962962,
+   "bytes_png": 2041595
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0009447337962962963,
+   "pct_distintos": 0.09447337962962962,
+   "bytes_png": 2041595
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "02_photo_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1138704
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 3.858024691358025e-06,
+   "pct_distintos": 0.0003858024691358025,
+   "bytes_png": 1138709
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.10509548611111111,
+   "pct_distintos": 10.50954861111111,
+   "bytes_png": 1627079
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.10509548611111111,
+   "pct_distintos": 10.50954861111111,
+   "bytes_png": 1627079
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1625424
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 1.286008230452675e-06,
+   "pct_distintos": 0.0001286008230452675,
+   "bytes_png": 1010944
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 1.286008230452675e-06,
+   "pct_distintos": 0.0001286008230452675,
+   "bytes_png": 1010944
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0011371527777777777,
+   "pct_distintos": 0.11371527777777778,
+   "bytes_png": 1578928
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0011371527777777777,
+   "pct_distintos": 0.11371527777777778,
+   "bytes_png": 1578928
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0011371527777777777,
+   "pct_distintos": 0.11371527777777778,
+   "bytes_png": 1578928
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0011371527777777777,
+   "pct_distintos": 0.11371527777777778,
+   "bytes_png": 1578928
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "03_photo_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1425313
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 3.6168981481481483e-06,
+   "pct_distintos": 0.00036168981481481485,
+   "bytes_png": 1425311
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08572808159722223,
+   "pct_distintos": 8.572808159722223,
+   "bytes_png": 2037321
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08572808159722223,
+   "pct_distintos": 8.572808159722223,
+   "bytes_png": 2037321
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2036695
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 1.326195987654321e-06,
+   "pct_distintos": 0.0001326195987654321,
+   "bytes_png": 1267662
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 1.326195987654321e-06,
+   "pct_distintos": 0.0001326195987654321,
+   "bytes_png": 1267662
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0009484712577160493,
+   "pct_distintos": 0.09484712577160494,
+   "bytes_png": 2057465
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0009484712577160493,
+   "pct_distintos": 0.09484712577160494,
+   "bytes_png": 2057465
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0009484712577160493,
+   "pct_distintos": 0.09484712577160494,
+   "bytes_png": 2057465
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0009484712577160493,
+   "pct_distintos": 0.09484712577160494,
+   "bytes_png": 2057465
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "04_ui_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1044921
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 5.626286008230453e-06,
+   "pct_distintos": 0.0005626286008230453,
+   "bytes_png": 1044901
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08414351851851852,
+   "pct_distintos": 8.414351851851851,
+   "bytes_png": 1263105
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08414351851851852,
+   "pct_distintos": 8.414351851851851,
+   "bytes_png": 1263105
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1245573
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 9.645061728395062e-07,
+   "pct_distintos": 9.645061728395063e-05,
+   "bytes_png": 907094
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 9.645061728395062e-07,
+   "pct_distintos": 9.645061728395063e-05,
+   "bytes_png": 907094
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.003331886574074074,
+   "pct_distintos": 0.3331886574074074,
+   "bytes_png": 1656479
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.003331886574074074,
+   "pct_distintos": 0.3331886574074074,
+   "bytes_png": 1656479
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.003331886574074074,
+   "pct_distintos": 0.3331886574074074,
+   "bytes_png": 1656479
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.003331886574074074,
+   "pct_distintos": 0.3331886574074074,
+   "bytes_png": 1656479
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "05_photo_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1420338
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.701967592592593e-06,
+   "pct_distintos": 0.0004701967592592593,
+   "bytes_png": 1420329
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08894410686728395,
+   "pct_distintos": 8.894410686728396,
+   "bytes_png": 2025726
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08894410686728395,
+   "pct_distintos": 8.894410686728396,
+   "bytes_png": 2025726
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2023850
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 1.326195987654321e-06,
+   "pct_distintos": 0.0001326195987654321,
+   "bytes_png": 1259999
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 1.326195987654321e-06,
+   "pct_distintos": 0.0001326195987654321,
+   "bytes_png": 1259999
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0009613715277777778,
+   "pct_distintos": 0.09613715277777778,
+   "bytes_png": 2035511
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0009613715277777778,
+   "pct_distintos": 0.09613715277777778,
+   "bytes_png": 2035511
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0009613715277777778,
+   "pct_distintos": 0.09613715277777778,
+   "bytes_png": 2035511
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0009613715277777778,
+   "pct_distintos": 0.09613715277777778,
+   "bytes_png": 2035511
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "06_photo_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1151198
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 5.947788065843621e-06,
+   "pct_distintos": 0.0005947788065843621,
+   "bytes_png": 1151193
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.10607044110082305,
+   "pct_distintos": 10.607044110082304,
+   "bytes_png": 1645709
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.10607044110082305,
+   "pct_distintos": 10.607044110082304,
+   "bytes_png": 1645709
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1644090
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 8.037551440329218e-07,
+   "pct_distintos": 8.037551440329218e-05,
+   "bytes_png": 1024194
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 8.037551440329218e-07,
+   "pct_distintos": 8.037551440329218e-05,
+   "bytes_png": 1024194
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0011125578703703703,
+   "pct_distintos": 0.11125578703703703,
+   "bytes_png": 1591007
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0011125578703703703,
+   "pct_distintos": 0.11125578703703703,
+   "bytes_png": 1591007
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0011125578703703703,
+   "pct_distintos": 0.11125578703703703,
+   "bytes_png": 1591007
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0011125578703703703,
+   "pct_distintos": 0.11125578703703703,
+   "bytes_png": 1591007
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "07_photo_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1394672
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 3.375771604938272e-06,
+   "pct_distintos": 0.0003375771604938272,
+   "bytes_png": 1394676
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.09108434606481482,
+   "pct_distintos": 9.108434606481481,
+   "bytes_png": 1993755
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.09108434606481482,
+   "pct_distintos": 9.108434606481481,
+   "bytes_png": 1993755
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1991204
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 9.645061728395062e-07,
+   "pct_distintos": 9.645061728395063e-05,
+   "bytes_png": 1232655
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 9.645061728395062e-07,
+   "pct_distintos": 9.645061728395063e-05,
+   "bytes_png": 1232655
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0009555844907407408,
+   "pct_distintos": 0.09555844907407408,
+   "bytes_png": 2002462
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0009555844907407408,
+   "pct_distintos": 0.09555844907407408,
+   "bytes_png": 2002462
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0009555844907407408,
+   "pct_distintos": 0.09555844907407408,
+   "bytes_png": 2002462
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0009555844907407408,
+   "pct_distintos": 0.09555844907407408,
+   "bytes_png": 2002462
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "08_photo_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1158328
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.179526748971193e-06,
+   "pct_distintos": 0.00041795267489711934,
+   "bytes_png": 1158330
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.1043481545781893,
+   "pct_distintos": 10.43481545781893,
+   "bytes_png": 1657896
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.1043481545781893,
+   "pct_distintos": 10.43481545781893,
+   "bytes_png": 1657896
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1656226
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 4.822530864197531e-07,
+   "pct_distintos": 4.822530864197531e-05,
+   "bytes_png": 1028626
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 4.822530864197531e-07,
+   "pct_distintos": 4.822530864197531e-05,
+   "bytes_png": 1028626
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0011316872427983538,
+   "pct_distintos": 0.11316872427983539,
+   "bytes_png": 1613185
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0011316872427983538,
+   "pct_distintos": 0.11316872427983539,
+   "bytes_png": 1613185
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0011316872427983538,
+   "pct_distintos": 0.11316872427983539,
+   "bytes_png": 1613185
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0011316872427983538,
+   "pct_distintos": 0.11316872427983539,
+   "bytes_png": 1613185
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "09_ui_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1267325
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.701967592592593e-06,
+   "pct_distintos": 0.0004701967592592593,
+   "bytes_png": 1267329
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.07047176408179012,
+   "pct_distintos": 7.047176408179013,
+   "bytes_png": 1622377
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.07047176408179012,
+   "pct_distintos": 7.047176408179013,
+   "bytes_png": 1622377
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1600367
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 6.028163580246913e-07,
+   "pct_distintos": 6.028163580246913e-05,
+   "bytes_png": 1113127
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 6.028163580246913e-07,
+   "pct_distintos": 6.028163580246913e-05,
+   "bytes_png": 1113127
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0024933690200617284,
+   "pct_distintos": 0.24933690200617284,
+   "bytes_png": 1969933
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0024933690200617284,
+   "pct_distintos": 0.24933690200617284,
+   "bytes_png": 1969933
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0024933690200617284,
+   "pct_distintos": 0.24933690200617284,
+   "bytes_png": 1969933
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0024933690200617284,
+   "pct_distintos": 0.24933690200617284,
+   "bytes_png": 1969933
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "10_photo_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1149866
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 3.054269547325103e-06,
+   "pct_distintos": 0.0003054269547325103,
+   "bytes_png": 1149887
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.10678240740740741,
+   "pct_distintos": 10.67824074074074,
+   "bytes_png": 1648175
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.10678240740740741,
+   "pct_distintos": 10.67824074074074,
+   "bytes_png": 1648175
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1646484
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 9.645061728395062e-07,
+   "pct_distintos": 9.645061728395063e-05,
+   "bytes_png": 1023721
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 9.645061728395062e-07,
+   "pct_distintos": 9.645061728395063e-05,
+   "bytes_png": 1023721
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.001129758230452675,
+   "pct_distintos": 0.1129758230452675,
+   "bytes_png": 1599759
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.001129758230452675,
+   "pct_distintos": 0.1129758230452675,
+   "bytes_png": 1599759
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.001129758230452675,
+   "pct_distintos": 0.1129758230452675,
+   "bytes_png": 1599759
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.001129758230452675,
+   "pct_distintos": 0.1129758230452675,
+   "bytes_png": 1599759
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "11_photo_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1428452
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 3.375771604938272e-06,
+   "pct_distintos": 0.0003375771604938272,
+   "bytes_png": 1428444
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08475224247685186,
+   "pct_distintos": 8.475224247685185,
+   "bytes_png": 2019597
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08475224247685186,
+   "pct_distintos": 8.475224247685185,
+   "bytes_png": 2019597
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2016784
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 9.645061728395062e-07,
+   "pct_distintos": 9.645061728395063e-05,
+   "bytes_png": 1263160
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 9.645061728395062e-07,
+   "pct_distintos": 9.645061728395063e-05,
+   "bytes_png": 1263160
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.000997902199074074,
+   "pct_distintos": 0.0997902199074074,
+   "bytes_png": 2054709
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.000997902199074074,
+   "pct_distintos": 0.0997902199074074,
+   "bytes_png": 2054709
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.000997902199074074,
+   "pct_distintos": 0.0997902199074074,
+   "bytes_png": 2054709
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.000997902199074074,
+   "pct_distintos": 0.0997902199074074,
+   "bytes_png": 2054709
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "12_photo_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1154096
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.501028806584362e-06,
+   "pct_distintos": 0.0004501028806584362,
+   "bytes_png": 1154100
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.1079563721707819,
+   "pct_distintos": 10.79563721707819,
+   "bytes_png": 1645512
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.1079563721707819,
+   "pct_distintos": 10.79563721707819,
+   "bytes_png": 1645512
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1645178
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 3.2150205761316875e-07,
+   "pct_distintos": 3.2150205761316875e-05,
+   "bytes_png": 1027993
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 3.2150205761316875e-07,
+   "pct_distintos": 3.2150205761316875e-05,
+   "bytes_png": 1027993
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0010961612654320988,
+   "pct_distintos": 0.10961612654320989,
+   "bytes_png": 1601390
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0010961612654320988,
+   "pct_distintos": 0.10961612654320989,
+   "bytes_png": 1601390
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0010961612654320988,
+   "pct_distintos": 0.10961612654320989,
+   "bytes_png": 1601390
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0010961612654320988,
+   "pct_distintos": 0.10961612654320989,
+   "bytes_png": 1601390
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "13_photo_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1390311
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.219714506172839e-06,
+   "pct_distintos": 0.00042197145061728393,
+   "bytes_png": 1390313
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08821952160493828,
+   "pct_distintos": 8.821952160493828,
+   "bytes_png": 2031974
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08821952160493828,
+   "pct_distintos": 8.821952160493828,
+   "bytes_png": 2031974
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2029948
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 8.43942901234568e-07,
+   "pct_distintos": 8.43942901234568e-05,
+   "bytes_png": 1237673
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 8.43942901234568e-07,
+   "pct_distintos": 8.43942901234568e-05,
+   "bytes_png": 1237673
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0009126639660493827,
+   "pct_distintos": 0.09126639660493827,
+   "bytes_png": 2015452
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0009126639660493827,
+   "pct_distintos": 0.09126639660493827,
+   "bytes_png": 2015452
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0009126639660493827,
+   "pct_distintos": 0.09126639660493827,
+   "bytes_png": 2015452
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0009126639660493827,
+   "pct_distintos": 0.09126639660493827,
+   "bytes_png": 2015452
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "14_ui_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 989411
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 6.751543209876544e-06,
+   "pct_distintos": 0.0006751543209876544,
+   "bytes_png": 989397
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08022858796296296,
+   "pct_distintos": 8.022858796296296,
+   "bytes_png": 1211294
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08022858796296296,
+   "pct_distintos": 8.022858796296296,
+   "bytes_png": 1211294
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1188460
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 8.037551440329218e-07,
+   "pct_distintos": 8.037551440329218e-05,
+   "bytes_png": 857525
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 8.037551440329218e-07,
+   "pct_distintos": 8.037551440329218e-05,
+   "bytes_png": 857525
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0029677854938271603,
+   "pct_distintos": 0.29677854938271603,
+   "bytes_png": 1588205
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0029677854938271603,
+   "pct_distintos": 0.29677854938271603,
+   "bytes_png": 1588205
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0029677854938271603,
+   "pct_distintos": 0.29677854938271603,
+   "bytes_png": 1588205
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0029677854938271603,
+   "pct_distintos": 0.29677854938271603,
+   "bytes_png": 1588205
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "15_photo_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1404529
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 5.184220679012346e-06,
+   "pct_distintos": 0.0005184220679012346,
+   "bytes_png": 1404522
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08672574266975308,
+   "pct_distintos": 8.672574266975309,
+   "bytes_png": 2020034
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08672574266975308,
+   "pct_distintos": 8.672574266975309,
+   "bytes_png": 2020034
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2018404
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 1.326195987654321e-06,
+   "pct_distintos": 0.0001326195987654321,
+   "bytes_png": 1249750
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 1.326195987654321e-06,
+   "pct_distintos": 0.0001326195987654321,
+   "bytes_png": 1249750
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.000931712962962963,
+   "pct_distintos": 0.0931712962962963,
+   "bytes_png": 2035869
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.000931712962962963,
+   "pct_distintos": 0.0931712962962963,
+   "bytes_png": 2035869
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.000931712962962963,
+   "pct_distintos": 0.0931712962962963,
+   "bytes_png": 2035869
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.000931712962962963,
+   "pct_distintos": 0.0931712962962963,
+   "bytes_png": 2035869
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "16_photo_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1145567
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 2.0897633744855966e-06,
+   "pct_distintos": 0.00020897633744855967,
+   "bytes_png": 1145566
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.10465776105967078,
+   "pct_distintos": 10.465776105967079,
+   "bytes_png": 1636788
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.10465776105967078,
+   "pct_distintos": 10.465776105967079,
+   "bytes_png": 1636788
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1637620
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 3.2150205761316875e-07,
+   "pct_distintos": 3.2150205761316875e-05,
+   "bytes_png": 1021191
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 3.2150205761316875e-07,
+   "pct_distintos": 3.2150205761316875e-05,
+   "bytes_png": 1021191
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.001104198816872428,
+   "pct_distintos": 0.1104198816872428,
+   "bytes_png": 1580803
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.001104198816872428,
+   "pct_distintos": 0.1104198816872428,
+   "bytes_png": 1580803
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.001104198816872428,
+   "pct_distintos": 0.1104198816872428,
+   "bytes_png": 1580803
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.001104198816872428,
+   "pct_distintos": 0.1104198816872428,
+   "bytes_png": 1580803
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "17_photo_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1426846
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.099151234567901e-06,
+   "pct_distintos": 0.0004099151234567901,
+   "bytes_png": 1426821
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.09122878086419753,
+   "pct_distintos": 9.122878086419753,
+   "bytes_png": 2051634
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.09122878086419753,
+   "pct_distintos": 9.122878086419753,
+   "bytes_png": 2051634
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2049234
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 1.0850694444444444e-06,
+   "pct_distintos": 0.00010850694444444444,
+   "bytes_png": 1260045
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 1.0850694444444444e-06,
+   "pct_distintos": 0.00010850694444444444,
+   "bytes_png": 1260045
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.000954981674382716,
+   "pct_distintos": 0.09549816743827161,
+   "bytes_png": 2068377
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.000954981674382716,
+   "pct_distintos": 0.09549816743827161,
+   "bytes_png": 2068377
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.000954981674382716,
+   "pct_distintos": 0.09549816743827161,
+   "bytes_png": 2068377
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.000954981674382716,
+   "pct_distintos": 0.09549816743827161,
+   "bytes_png": 2068377
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "18_photo_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1165563
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.661779835390946e-06,
+   "pct_distintos": 0.0004661779835390946,
+   "bytes_png": 1165579
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.1115625,
+   "pct_distintos": 11.15625,
+   "bytes_png": 1658509
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.1115625,
+   "pct_distintos": 11.15625,
+   "bytes_png": 1658509
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1658574
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 3.2150205761316875e-07,
+   "pct_distintos": 3.2150205761316875e-05,
+   "bytes_png": 1035305
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 3.2150205761316875e-07,
+   "pct_distintos": 3.2150205761316875e-05,
+   "bytes_png": 1035305
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0011125578703703703,
+   "pct_distintos": 0.11125578703703703,
+   "bytes_png": 1609333
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0011125578703703703,
+   "pct_distintos": 0.11125578703703703,
+   "bytes_png": 1609333
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0011125578703703703,
+   "pct_distintos": 0.11125578703703703,
+   "bytes_png": 1609333
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0011125578703703703,
+   "pct_distintos": 0.11125578703703703,
+   "bytes_png": 1609333
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "19_ui_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1221414
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.219714506172839e-06,
+   "pct_distintos": 0.00042197145061728393,
+   "bytes_png": 1221415
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.06903247974537037,
+   "pct_distintos": 6.903247974537037,
+   "bytes_png": 1557124
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.06903247974537037,
+   "pct_distintos": 6.903247974537037,
+   "bytes_png": 1557124
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1533139
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 8.43942901234568e-07,
+   "pct_distintos": 8.43942901234568e-05,
+   "bytes_png": 1066102
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 8.43942901234568e-07,
+   "pct_distintos": 8.43942901234568e-05,
+   "bytes_png": 1066102
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.002445505401234568,
+   "pct_distintos": 0.24455054012345678,
+   "bytes_png": 1913011
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.002445505401234568,
+   "pct_distintos": 0.24455054012345678,
+   "bytes_png": 1913011
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.002445505401234568,
+   "pct_distintos": 0.24455054012345678,
+   "bytes_png": 1913011
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.002445505401234568,
+   "pct_distintos": 0.24455054012345678,
+   "bytes_png": 1913011
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "20_photo_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1153382
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.661779835390946e-06,
+   "pct_distintos": 0.0004661779835390946,
+   "bytes_png": 1153394
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.11817483281893004,
+   "pct_distintos": 11.817483281893004,
+   "bytes_png": 1652061
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.11817483281893004,
+   "pct_distintos": 11.817483281893004,
+   "bytes_png": 1652061
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1650295
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 6.430041152263375e-07,
+   "pct_distintos": 6.430041152263375e-05,
+   "bytes_png": 1028113
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 6.430041152263375e-07,
+   "pct_distintos": 6.430041152263375e-05,
+   "bytes_png": 1028113
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.001096804269547325,
+   "pct_distintos": 0.1096804269547325,
+   "bytes_png": 1592857
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.001096804269547325,
+   "pct_distintos": 0.1096804269547325,
+   "bytes_png": 1592857
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.001096804269547325,
+   "pct_distintos": 0.1096804269547325,
+   "bytes_png": 1592857
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.001096804269547325,
+   "pct_distintos": 0.1096804269547325,
+   "bytes_png": 1592857
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "21_photo_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1410031
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 2.652391975308642e-06,
+   "pct_distintos": 0.0002652391975308642,
+   "bytes_png": 1410024
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08764744888117285,
+   "pct_distintos": 8.764744888117285,
+   "bytes_png": 2028444
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08764744888117285,
+   "pct_distintos": 8.764744888117285,
+   "bytes_png": 2028444
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2026529
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 4.822530864197531e-07,
+   "pct_distintos": 4.822530864197531e-05,
+   "bytes_png": 1253686
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 4.822530864197531e-07,
+   "pct_distintos": 4.822530864197531e-05,
+   "bytes_png": 1253686
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0009164014274691358,
+   "pct_distintos": 0.09164014274691358,
+   "bytes_png": 2034017
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0009164014274691358,
+   "pct_distintos": 0.09164014274691358,
+   "bytes_png": 2034017
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0009164014274691358,
+   "pct_distintos": 0.09164014274691358,
+   "bytes_png": 2034017
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0009164014274691358,
+   "pct_distintos": 0.09164014274691358,
+   "bytes_png": 2034017
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "22_photo_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1160196
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.983281893004115e-06,
+   "pct_distintos": 0.0004983281893004115,
+   "bytes_png": 1160194
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.11708381558641975,
+   "pct_distintos": 11.708381558641975,
+   "bytes_png": 1657204
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.11708381558641975,
+   "pct_distintos": 11.708381558641975,
+   "bytes_png": 1657204
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1657150
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 1.1252572016460906e-06,
+   "pct_distintos": 0.00011252572016460906,
+   "bytes_png": 1035581
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 1.1252572016460906e-06,
+   "pct_distintos": 0.00011252572016460906,
+   "bytes_png": 1035581
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0011066100823045268,
+   "pct_distintos": 0.11066100823045268,
+   "bytes_png": 1605880
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0011066100823045268,
+   "pct_distintos": 0.11066100823045268,
+   "bytes_png": 1605880
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0011066100823045268,
+   "pct_distintos": 0.11066100823045268,
+   "bytes_png": 1605880
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0011066100823045268,
+   "pct_distintos": 0.11066100823045268,
+   "bytes_png": 1605880
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "23_photo_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1402068
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 3.0140817901234566e-06,
+   "pct_distintos": 0.00030140817901234566,
+   "bytes_png": 1402079
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08516396604938271,
+   "pct_distintos": 8.516396604938272,
+   "bytes_png": 2021068
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08516396604938271,
+   "pct_distintos": 8.516396604938272,
+   "bytes_png": 2021068
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2018455
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 3.616898148148148e-07,
+   "pct_distintos": 3.616898148148148e-05,
+   "bytes_png": 1250485
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 3.616898148148148e-07,
+   "pct_distintos": 3.616898148148148e-05,
+   "bytes_png": 1250485
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0009145929783950617,
+   "pct_distintos": 0.09145929783950617,
+   "bytes_png": 2021298
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0009145929783950617,
+   "pct_distintos": 0.09145929783950617,
+   "bytes_png": 2021298
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0009145929783950617,
+   "pct_distintos": 0.09145929783950617,
+   "bytes_png": 2021298
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0009145929783950617,
+   "pct_distintos": 0.09145929783950617,
+   "bytes_png": 2021298
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "24_ui_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 986609
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 3.858024691358025e-06,
+   "pct_distintos": 0.0003858024691358025,
+   "bytes_png": 986603
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.07814429012345679,
+   "pct_distintos": 7.814429012345679,
+   "bytes_png": 1199322
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.07814429012345679,
+   "pct_distintos": 7.814429012345679,
+   "bytes_png": 1199322
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1177621
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 3.2150205761316875e-07,
+   "pct_distintos": 3.2150205761316875e-05,
+   "bytes_png": 853361
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 3.2150205761316875e-07,
+   "pct_distintos": 3.2150205761316875e-05,
+   "bytes_png": 853361
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0029700360082304525,
+   "pct_distintos": 0.2970036008230452,
+   "bytes_png": 1570041
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0029700360082304525,
+   "pct_distintos": 0.2970036008230452,
+   "bytes_png": 1570041
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0029700360082304525,
+   "pct_distintos": 0.2970036008230452,
+   "bytes_png": 1570041
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0029700360082304525,
+   "pct_distintos": 0.2970036008230452,
+   "bytes_png": 1570041
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "25_photo_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1408331
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.581404320987654e-06,
+   "pct_distintos": 0.0004581404320987654,
+   "bytes_png": 1408322
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08595679012345679,
+   "pct_distintos": 8.595679012345679,
+   "bytes_png": 2042835
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08595679012345679,
+   "pct_distintos": 8.595679012345679,
+   "bytes_png": 2042835
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2040919
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 9.645061728395062e-07,
+   "pct_distintos": 9.645061728395063e-05,
+   "bytes_png": 1248037
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 9.645061728395062e-07,
+   "pct_distintos": 9.645061728395063e-05,
+   "bytes_png": 1248037
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0009232735339506173,
+   "pct_distintos": 0.09232735339506173,
+   "bytes_png": 2027696
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0009232735339506173,
+   "pct_distintos": 0.09232735339506173,
+   "bytes_png": 2027696
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0009232735339506173,
+   "pct_distintos": 0.09232735339506173,
+   "bytes_png": 2027696
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0009232735339506173,
+   "pct_distintos": 0.09232735339506173,
+   "bytes_png": 2027696
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "26_photo_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1158748
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 3.858024691358025e-06,
+   "pct_distintos": 0.0003858024691358025,
+   "bytes_png": 1158742
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.10949652777777778,
+   "pct_distintos": 10.949652777777779,
+   "bytes_png": 1661141
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.10949652777777778,
+   "pct_distintos": 10.949652777777779,
+   "bytes_png": 1661141
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1659608
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 4.822530864197531e-07,
+   "pct_distintos": 4.822530864197531e-05,
+   "bytes_png": 1027165
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 4.822530864197531e-07,
+   "pct_distintos": 4.822530864197531e-05,
+   "bytes_png": 1027165
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0011024305555555555,
+   "pct_distintos": 0.11024305555555555,
+   "bytes_png": 1604472
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0011024305555555555,
+   "pct_distintos": 0.11024305555555555,
+   "bytes_png": 1604472
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0011024305555555555,
+   "pct_distintos": 0.11024305555555555,
+   "bytes_png": 1604472
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0011024305555555555,
+   "pct_distintos": 0.11024305555555555,
+   "bytes_png": 1604472
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "27_photo_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1385560
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 2.4112654320987654e-06,
+   "pct_distintos": 0.00024112654320987653,
+   "bytes_png": 1385547
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.0864817226080247,
+   "pct_distintos": 8.64817226080247,
+   "bytes_png": 2005815
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.0864817226080247,
+   "pct_distintos": 8.64817226080247,
+   "bytes_png": 2005815
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2002863
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 1.0850694444444444e-06,
+   "pct_distintos": 0.00010850694444444444,
+   "bytes_png": 1225904
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 1.0850694444444444e-06,
+   "pct_distintos": 0.00010850694444444444,
+   "bytes_png": 1225904
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0009579957561728395,
+   "pct_distintos": 0.09579957561728396,
+   "bytes_png": 2003786
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0009579957561728395,
+   "pct_distintos": 0.09579957561728396,
+   "bytes_png": 2003786
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0009579957561728395,
+   "pct_distintos": 0.09579957561728396,
+   "bytes_png": 2003786
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0009579957561728395,
+   "pct_distintos": 0.09579957561728396,
+   "bytes_png": 2003786
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "28_photo_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1145155
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 5.465534979423868e-06,
+   "pct_distintos": 0.0005465534979423868,
+   "bytes_png": 1145145
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.11155832047325102,
+   "pct_distintos": 11.155832047325102,
+   "bytes_png": 1641558
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.11155832047325102,
+   "pct_distintos": 11.155832047325102,
+   "bytes_png": 1641558
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1641262
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 8.037551440329218e-07,
+   "pct_distintos": 8.037551440329218e-05,
+   "bytes_png": 1019194
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 8.037551440329218e-07,
+   "pct_distintos": 8.037551440329218e-05,
+   "bytes_png": 1019194
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0010887667181069959,
+   "pct_distintos": 0.10887667181069959,
+   "bytes_png": 1599789
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0010887667181069959,
+   "pct_distintos": 0.10887667181069959,
+   "bytes_png": 1599789
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0010887667181069959,
+   "pct_distintos": 0.10887667181069959,
+   "bytes_png": 1599789
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0010887667181069959,
+   "pct_distintos": 0.10887667181069959,
+   "bytes_png": 1599789
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "29_ui_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1261659
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.581404320987654e-06,
+   "pct_distintos": 0.0004581404320987654,
+   "bytes_png": 1261649
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.06810064621913581,
+   "pct_distintos": 6.810064621913581,
+   "bytes_png": 1598836
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.06810064621913581,
+   "pct_distintos": 6.810064621913581,
+   "bytes_png": 1598836
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1575386
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 6.028163580246913e-07,
+   "pct_distintos": 6.028163580246913e-05,
+   "bytes_png": 1108919
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 6.028163580246913e-07,
+   "pct_distintos": 6.028163580246913e-05,
+   "bytes_png": 1108919
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0024779369212962962,
+   "pct_distintos": 0.24779369212962962,
+   "bytes_png": 1943150
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0024779369212962962,
+   "pct_distintos": 0.24779369212962962,
+   "bytes_png": 1943150
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0024779369212962962,
+   "pct_distintos": 0.24779369212962962,
+   "bytes_png": 1943150
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0024779369212962962,
+   "pct_distintos": 0.24779369212962962,
+   "bytes_png": 1943150
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "30_photo_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1145074
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.501028806584362e-06,
+   "pct_distintos": 0.0004501028806584362,
+   "bytes_png": 1145081
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.10682098765432099,
+   "pct_distintos": 10.6820987654321,
+   "bytes_png": 1632982
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.10682098765432099,
+   "pct_distintos": 10.6820987654321,
+   "bytes_png": 1632982
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1633818
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 6.430041152263375e-07,
+   "pct_distintos": 6.430041152263375e-05,
+   "bytes_png": 1019213
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 6.430041152263375e-07,
+   "pct_distintos": 6.430041152263375e-05,
+   "bytes_png": 1019213
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0011135223765432098,
+   "pct_distintos": 0.11135223765432098,
+   "bytes_png": 1574497
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0011135223765432098,
+   "pct_distintos": 0.11135223765432098,
+   "bytes_png": 1574497
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0011135223765432098,
+   "pct_distintos": 0.11135223765432098,
+   "bytes_png": 1574497
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0011135223765432098,
+   "pct_distintos": 0.11135223765432098,
+   "bytes_png": 1574497
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "31_photo_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1421083
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 2.652391975308642e-06,
+   "pct_distintos": 0.0002652391975308642,
+   "bytes_png": 1421091
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08899619020061729,
+   "pct_distintos": 8.89961902006173,
+   "bytes_png": 2025062
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08899619020061729,
+   "pct_distintos": 8.89961902006173,
+   "bytes_png": 2025062
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2023494
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 1.326195987654321e-06,
+   "pct_distintos": 0.0001326195987654321,
+   "bytes_png": 1261507
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 1.326195987654321e-06,
+   "pct_distintos": 0.0001326195987654321,
+   "bytes_png": 1261507
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0009595630787037037,
+   "pct_distintos": 0.09595630787037036,
+   "bytes_png": 2044073
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0009595630787037037,
+   "pct_distintos": 0.09595630787037036,
+   "bytes_png": 2044073
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0009595630787037037,
+   "pct_distintos": 0.09595630787037036,
+   "bytes_png": 2044073
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0009595630787037037,
+   "pct_distintos": 0.09595630787037036,
+   "bytes_png": 2044073
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "32_photo_rgb_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1152240
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.340277777777778e-06,
+   "pct_distintos": 0.00043402777777777775,
+   "bytes_png": 1152228
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.11099633487654322,
+   "pct_distintos": 11.099633487654321,
+   "bytes_png": 1629295
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.11099633487654322,
+   "pct_distintos": 11.099633487654321,
+   "bytes_png": 1629295
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1628131
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 6.430041152263375e-07,
+   "pct_distintos": 6.430041152263375e-05,
+   "bytes_png": 1027308
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 6.430041152263375e-07,
+   "pct_distintos": 6.430041152263375e-05,
+   "bytes_png": 1027308
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0010932677469135802,
+   "pct_distintos": 0.10932677469135803,
+   "bytes_png": 1571927
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0010932677469135802,
+   "pct_distintos": 0.10932677469135803,
+   "bytes_png": 1571927
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0010932677469135802,
+   "pct_distintos": 0.10932677469135803,
+   "bytes_png": 1571927
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0010932677469135802,
+   "pct_distintos": 0.10932677469135803,
+   "bytes_png": 1571927
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "33_photo_rgba_1920x1080.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1430099
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 2.77295524691358e-06,
+   "pct_distintos": 0.000277295524691358,
+   "bytes_png": 1430088
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08689959490740741,
+   "pct_distintos": 8.68995949074074,
+   "bytes_png": 2059086
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08689959490740741,
+   "pct_distintos": 8.68995949074074,
+   "bytes_png": 2059086
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2057966
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 6.028163580246913e-07,
+   "pct_distintos": 6.028163580246913e-05,
+   "bytes_png": 1265551
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 6.028163580246913e-07,
+   "pct_distintos": 6.028163580246913e-05,
+   "bytes_png": 1265551
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0009585985725308641,
+   "pct_distintos": 0.09585985725308642,
+   "bytes_png": 2065209
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0009585985725308641,
+   "pct_distintos": 0.09585985725308642,
+   "bytes_png": 2065209
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0009585985725308641,
+   "pct_distintos": 0.09585985725308642,
+   "bytes_png": 2065209
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0009585985725308641,
+   "pct_distintos": 0.09585985725308642,
+   "bytes_png": 2065209
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "34_ui_rgb_2560x1440.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1419023
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.611545138888889e-06,
+   "pct_distintos": 0.0004611545138888889,
+   "bytes_png": 1419017
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.07957094545717593,
+   "pct_distintos": 7.957094545717593,
+   "bytes_png": 1728225
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.07957094545717593,
+   "pct_distintos": 7.957094545717593,
+   "bytes_png": 1728225
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1704773
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 1.1754918981481482e-06,
+   "pct_distintos": 0.00011754918981481482,
+   "bytes_png": 1237022
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 1.1754918981481482e-06,
+   "pct_distintos": 0.00011754918981481482,
+   "bytes_png": 1237022
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0029115125868055558,
+   "pct_distintos": 0.2911512586805556,
+   "bytes_png": 2273007
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0029115125868055558,
+   "pct_distintos": 0.2911512586805556,
+   "bytes_png": 2273007
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0029115125868055558,
+   "pct_distintos": 0.2911512586805556,
+   "bytes_png": 2273007
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0029115125868055558,
+   "pct_distintos": 0.2911512586805556,
+   "bytes_png": 2273007
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "35_photo_rgba_2560x1440.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2518390
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 3.594292534722222e-06,
+   "pct_distintos": 0.0003594292534722222,
+   "bytes_png": 2518372
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08722832573784722,
+   "pct_distintos": 8.722832573784721,
+   "bytes_png": 3599101
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08722832573784722,
+   "pct_distintos": 8.722832573784721,
+   "bytes_png": 3599101
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 3598883
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 7.459852430555556e-07,
+   "pct_distintos": 7.459852430555556e-05,
+   "bytes_png": 2232348
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 7.459852430555556e-07,
+   "pct_distintos": 7.459852430555556e-05,
+   "bytes_png": 2232348
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0009332275390625,
+   "pct_distintos": 0.09332275390625,
+   "bytes_png": 3620872
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0009332275390625,
+   "pct_distintos": 0.09332275390625,
+   "bytes_png": 3620872
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0009332275390625,
+   "pct_distintos": 0.09332275390625,
+   "bytes_png": 3620872
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0009332275390625,
+   "pct_distintos": 0.09332275390625,
+   "bytes_png": 3620872
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "36_photo_rgb_2560x1440.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2020141
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 5.4253472222222224e-06,
+   "pct_distintos": 0.0005425347222222222,
+   "bytes_png": 2020138
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.10931631582754629,
+   "pct_distintos": 10.93163158275463,
+   "bytes_png": 2881667
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.10931631582754629,
+   "pct_distintos": 10.93163158275463,
+   "bytes_png": 2881667
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2878173
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 9.946469907407407e-07,
+   "pct_distintos": 9.946469907407407e-05,
+   "bytes_png": 1794328
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 9.946469907407407e-07,
+   "pct_distintos": 9.946469907407407e-05,
+   "bytes_png": 1794328
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0011246744791666666,
+   "pct_distintos": 0.11246744791666666,
+   "bytes_png": 2789396
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0011246744791666666,
+   "pct_distintos": 0.11246744791666666,
+   "bytes_png": 2789396
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0011246744791666666,
+   "pct_distintos": 0.11246744791666666,
+   "bytes_png": 2789396
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0011246744791666666,
+   "pct_distintos": 0.11246744791666666,
+   "bytes_png": 2789396
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "37_photo_rgba_2560x1440.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2493093
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.069010416666667e-06,
+   "pct_distintos": 0.0004069010416666667,
+   "bytes_png": 2493086
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.09012593587239583,
+   "pct_distintos": 9.012593587239582,
+   "bytes_png": 3585232
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.09012593587239583,
+   "pct_distintos": 9.012593587239582,
+   "bytes_png": 3585232
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 3584700
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 8.816189236111111e-07,
+   "pct_distintos": 8.816189236111111e-05,
+   "bytes_png": 2208103
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 8.816189236111111e-07,
+   "pct_distintos": 8.816189236111111e-05,
+   "bytes_png": 2208103
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0008898247612847222,
+   "pct_distintos": 0.08898247612847222,
+   "bytes_png": 3584633
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0008898247612847222,
+   "pct_distintos": 0.08898247612847222,
+   "bytes_png": 3584633
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0008898247612847222,
+   "pct_distintos": 0.08898247612847222,
+   "bytes_png": 3584633
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0008898247612847222,
+   "pct_distintos": 0.08898247612847222,
+   "bytes_png": 3584633
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "38_photo_rgb_2560x1440.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2037093
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.521122685185185e-06,
+   "pct_distintos": 0.00045211226851851847,
+   "bytes_png": 2037080
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.10985107421875,
+   "pct_distintos": 10.985107421875,
+   "bytes_png": 2903912
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.10985107421875,
+   "pct_distintos": 10.985107421875,
+   "bytes_png": 2903912
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2903593
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 9.042245370370371e-07,
+   "pct_distintos": 9.042245370370371e-05,
+   "bytes_png": 1811595
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 9.042245370370371e-07,
+   "pct_distintos": 9.042245370370371e-05,
+   "bytes_png": 1811595
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0010932978877314814,
+   "pct_distintos": 0.10932978877314814,
+   "bytes_png": 2807872
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0010932978877314814,
+   "pct_distintos": 0.10932978877314814,
+   "bytes_png": 2807872
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0010932978877314814,
+   "pct_distintos": 0.10932978877314814,
+   "bytes_png": 2807872
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0010932978877314814,
+   "pct_distintos": 0.10932978877314814,
+   "bytes_png": 2807872
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "39_ui_rgba_2560x1440.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1682307
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.204644097222222e-06,
+   "pct_distintos": 0.00042046440972222225,
+   "bytes_png": 1682330
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.057999267578125,
+   "pct_distintos": 5.7999267578125,
+   "bytes_png": 2130942
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.057999267578125,
+   "pct_distintos": 5.7999267578125,
+   "bytes_png": 2130942
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2105557
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 8.138020833333334e-07,
+   "pct_distintos": 8.138020833333334e-05,
+   "bytes_png": 1477362
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 8.138020833333334e-07,
+   "pct_distintos": 8.138020833333334e-05,
+   "bytes_png": 1477362
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0021013047960069444,
+   "pct_distintos": 0.21013047960069445,
+   "bytes_png": 2654086
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0021013047960069444,
+   "pct_distintos": 0.21013047960069445,
+   "bytes_png": 2654086
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0021013047960069444,
+   "pct_distintos": 0.21013047960069445,
+   "bytes_png": 2654086
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0021013047960069444,
+   "pct_distintos": 0.21013047960069445,
+   "bytes_png": 2654086
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "40_photo_rgb_2560x1440.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2055315
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 5.244502314814814e-06,
+   "pct_distintos": 0.0005244502314814814,
+   "bytes_png": 2055297
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.11524206090856481,
+   "pct_distintos": 11.524206090856481,
+   "bytes_png": 2920212
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.11524206090856481,
+   "pct_distintos": 11.524206090856481,
+   "bytes_png": 2920212
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2918581
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 5.425347222222222e-07,
+   "pct_distintos": 5.425347222222222e-05,
+   "bytes_png": 1822055
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 5.425347222222222e-07,
+   "pct_distintos": 5.425347222222222e-05,
+   "bytes_png": 1822055
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0011140046296296297,
+   "pct_distintos": 0.11140046296296297,
+   "bytes_png": 2828210
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0011140046296296297,
+   "pct_distintos": 0.11140046296296297,
+   "bytes_png": 2828210
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0011140046296296297,
+   "pct_distintos": 0.11140046296296297,
+   "bytes_png": 2828210
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0011140046296296297,
+   "pct_distintos": 0.11140046296296297,
+   "bytes_png": 2828210
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "41_photo_rgba_2560x1440.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2481477
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 3.2552083333333335e-06,
+   "pct_distintos": 0.00032552083333333337,
+   "bytes_png": 2481467
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08448486328125,
+   "pct_distintos": 8.448486328125,
+   "bytes_png": 3561408
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08448486328125,
+   "pct_distintos": 8.448486328125,
+   "bytes_png": 3561408
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 3558386
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 6.781684027777778e-07,
+   "pct_distintos": 6.781684027777778e-05,
+   "bytes_png": 2203443
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 6.781684027777778e-07,
+   "pct_distintos": 6.781684027777778e-05,
+   "bytes_png": 2203443
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0009052870008680556,
+   "pct_distintos": 0.09052870008680555,
+   "bytes_png": 3550679
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0009052870008680556,
+   "pct_distintos": 0.09052870008680555,
+   "bytes_png": 3550679
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0009052870008680556,
+   "pct_distintos": 0.09052870008680555,
+   "bytes_png": 3550679
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0009052870008680556,
+   "pct_distintos": 0.09052870008680555,
+   "bytes_png": 3550679
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "42_photo_rgb_2560x1440.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2058559
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 5.063657407407407e-06,
+   "pct_distintos": 0.0005063657407407407,
+   "bytes_png": 2058582
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.11034044053819445,
+   "pct_distintos": 11.034044053819445,
+   "bytes_png": 2905098
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.11034044053819445,
+   "pct_distintos": 11.034044053819445,
+   "bytes_png": 2905098
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2904073
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 1.2659143518518518e-06,
+   "pct_distintos": 0.00012659143518518518,
+   "bytes_png": 1831070
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 1.2659143518518518e-06,
+   "pct_distintos": 0.00012659143518518518,
+   "bytes_png": 1831070
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0010987232349537036,
+   "pct_distintos": 0.10987232349537036,
+   "bytes_png": 2813152
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0010987232349537036,
+   "pct_distintos": 0.10987232349537036,
+   "bytes_png": 2813152
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0010987232349537036,
+   "pct_distintos": 0.10987232349537036,
+   "bytes_png": 2813152
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0010987232349537036,
+   "pct_distintos": 0.10987232349537036,
+   "bytes_png": 2813152
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "43_photo_rgba_2560x1440.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2497532
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 3.662109375e-06,
+   "pct_distintos": 0.0003662109375,
+   "bytes_png": 2497554
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08536695692274306,
+   "pct_distintos": 8.536695692274305,
+   "bytes_png": 3594097
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08536695692274306,
+   "pct_distintos": 8.536695692274305,
+   "bytes_png": 3594097
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 3590849
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 8.816189236111111e-07,
+   "pct_distintos": 8.816189236111111e-05,
+   "bytes_png": 2220212
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 8.816189236111111e-07,
+   "pct_distintos": 8.816189236111111e-05,
+   "bytes_png": 2220212
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0009262424045138889,
+   "pct_distintos": 0.0926242404513889,
+   "bytes_png": 3584376
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0009262424045138889,
+   "pct_distintos": 0.0926242404513889,
+   "bytes_png": 3584376
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0009262424045138889,
+   "pct_distintos": 0.0926242404513889,
+   "bytes_png": 3584376
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0009262424045138889,
+   "pct_distintos": 0.0926242404513889,
+   "bytes_png": 3584376
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "44_ui_rgb_2560x1440.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1373788
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 3.6168981481481483e-06,
+   "pct_distintos": 0.00036168981481481485,
+   "bytes_png": 1373799
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.07310239438657408,
+   "pct_distintos": 7.310239438657408,
+   "bytes_png": 1654725
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.07310239438657408,
+   "pct_distintos": 7.310239438657408,
+   "bytes_png": 1654725
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 1632404
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 6.329571759259259e-07,
+   "pct_distintos": 6.329571759259259e-05,
+   "bytes_png": 1186368
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 6.329571759259259e-07,
+   "pct_distintos": 6.329571759259259e-05,
+   "bytes_png": 1186368
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.002688078703703704,
+   "pct_distintos": 0.2688078703703704,
+   "bytes_png": 2194030
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.002688078703703704,
+   "pct_distintos": 0.2688078703703704,
+   "bytes_png": 2194030
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.002688078703703704,
+   "pct_distintos": 0.2688078703703704,
+   "bytes_png": 2194030
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.002688078703703704,
+   "pct_distintos": 0.2688078703703704,
+   "bytes_png": 2194030
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "45_photo_rgba_3840x2160.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 5510204
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 3.194926697530864e-06,
+   "pct_distintos": 0.00031949266975308643,
+   "bytes_png": 5510188
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.0838478672357253,
+   "pct_distintos": 8.38478672357253,
+   "bytes_png": 7949836
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.0838478672357253,
+   "pct_distintos": 8.38478672357253,
+   "bytes_png": 7949836
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 7943047
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 6.028163580246913e-07,
+   "pct_distintos": 6.028163580246913e-05,
+   "bytes_png": 4889436
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 6.028163580246913e-07,
+   "pct_distintos": 6.028163580246913e-05,
+   "bytes_png": 4889436
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0009083236882716049,
+   "pct_distintos": 0.09083236882716049,
+   "bytes_png": 7900277
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0009083236882716049,
+   "pct_distintos": 0.09083236882716049,
+   "bytes_png": 7900277
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0009083236882716049,
+   "pct_distintos": 0.09083236882716049,
+   "bytes_png": 7900277
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0009083236882716049,
+   "pct_distintos": 0.09083236882716049,
+   "bytes_png": 7900277
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "46_photo_rgb_3840x2160.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 4572439
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.219714506172839e-06,
+   "pct_distintos": 0.00042197145061728393,
+   "bytes_png": 4572472
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.11213951581790123,
+   "pct_distintos": 11.213951581790123,
+   "bytes_png": 6502333
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.11213951581790123,
+   "pct_distintos": 11.213951581790123,
+   "bytes_png": 6502333
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 6499789
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 6.831918724279835e-07,
+   "pct_distintos": 6.831918724279835e-05,
+   "bytes_png": 4076332
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 6.831918724279835e-07,
+   "pct_distintos": 6.831918724279835e-05,
+   "bytes_png": 4076332
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0011124373070987654,
+   "pct_distintos": 0.11124373070987655,
+   "bytes_png": 6274249
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0011124373070987654,
+   "pct_distintos": 0.11124373070987655,
+   "bytes_png": 6274249
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0011124373070987654,
+   "pct_distintos": 0.11124373070987655,
+   "bytes_png": 6274249
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0011124373070987654,
+   "pct_distintos": 0.11124373070987655,
+   "bytes_png": 6274249
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "47_photo_rgba_3840x2160.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 5521378
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 3.1647858796296295e-06,
+   "pct_distintos": 0.00031647858796296296,
+   "bytes_png": 5521359
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.08242543161651235,
+   "pct_distintos": 8.242543161651234,
+   "bytes_png": 7986945
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.08242543161651235,
+   "pct_distintos": 8.242543161651234,
+   "bytes_png": 7986945
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 7982937
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 8.740837191358025e-07,
+   "pct_distintos": 8.740837191358026e-05,
+   "bytes_png": 4899755
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 8.740837191358025e-07,
+   "pct_distintos": 8.740837191358026e-05,
+   "bytes_png": 4899755
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0008818299093364197,
+   "pct_distintos": 0.08818299093364197,
+   "bytes_png": 7938048
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0008818299093364197,
+   "pct_distintos": 0.08818299093364197,
+   "bytes_png": 7938048
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0008818299093364197,
+   "pct_distintos": 0.08818299093364197,
+   "bytes_png": 7938048
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0008818299093364197,
+   "pct_distintos": 0.08818299093364197,
+   "bytes_png": 7938048
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "48_photo_rgb_3840x2160.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 4568104
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 4.541216563786008e-06,
+   "pct_distintos": 0.0004541216563786008,
+   "bytes_png": 4568107
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.11073125643004116,
+   "pct_distintos": 11.073125643004115,
+   "bytes_png": 6517009
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.11073125643004116,
+   "pct_distintos": 11.073125643004115,
+   "bytes_png": 6517009
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 6514509
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 1.1654449588477365e-06,
+   "pct_distintos": 0.00011654449588477365,
+   "bytes_png": 4065510
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 1.1654449588477365e-06,
+   "pct_distintos": 0.00011654449588477365,
+   "bytes_png": 4065510
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0010939911265432098,
+   "pct_distintos": 0.10939911265432098,
+   "bytes_png": 6276908
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0010939911265432098,
+   "pct_distintos": 0.10939911265432098,
+   "bytes_png": 6276908
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0010939911265432098,
+   "pct_distintos": 0.10939911265432098,
+   "bytes_png": 6276908
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0010939911265432098,
+   "pct_distintos": 0.10939911265432098,
+   "bytes_png": 6276908
+  },
+  "rewrite_png_identicos": true
+ },
+ {
+  "imagen": "49_ui_rgba_3840x2160.png",
+  "c_simple": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2339167
+  },
+  "c_simple_v3": {
+   "max": 1,
+   "media": 2.5619695216049383e-06,
+   "pct_distintos": 0.0002561969521604938,
+   "bytes_png": 2339137
+  },
+  "rust_simple": {
+   "max": 1,
+   "media": 0.0409520580150463,
+   "pct_distintos": 4.09520580150463,
+   "bytes_png": 2955654
+  },
+  "rust_simple_v3": {
+   "max": 1,
+   "media": 0.0409520580150463,
+   "pct_distintos": 4.09520580150463,
+   "bytes_png": 2955654
+  },
+  "rust_naive_v3": {
+   "max": 0,
+   "media": 0.0,
+   "pct_distintos": 0.0,
+   "bytes_png": 2919395
+  },
+  "blood_simple": {
+   "max": 1,
+   "media": 8.138020833333334e-07,
+   "pct_distintos": 8.138020833333334e-05,
+   "bytes_png": 2056789
+  },
+  "blood_simple_generic": {
+   "max": 1,
+   "media": 8.138020833333334e-07,
+   "pct_distintos": 8.138020833333334e-05,
+   "bytes_png": 2056789
+  },
+  "c_rewrite": {
+   "max": 1,
+   "media": 0.0014849476755401235,
+   "pct_distintos": 0.14849476755401236,
+   "bytes_png": 3727694
+  },
+  "rust_rewrite": {
+   "max": 1,
+   "media": 0.0014849476755401235,
+   "pct_distintos": 0.14849476755401236,
+   "bytes_png": 3727694
+  },
+  "blood_rewrite": {
+   "max": 1,
+   "media": 0.0014849476755401235,
+   "pct_distintos": 0.14849476755401236,
+   "bytes_png": 3727694
+  },
+  "blood_rewrite_generic": {
+   "max": 1,
+   "media": 0.0014849476755401235,
+   "pct_distintos": 0.14849476755401236,
+   "bytes_png": 3727694
+  },
+  "rewrite_png_identicos": true
+ }
+]

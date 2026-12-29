@@ -1,0 +1,815 @@
+/// Blood "reescrito": solo `std`, sin el paquete `image`. Mismo diseño, constantes y orden de
+/// operaciones que c/rewrite.c y rust-rewrite/src/main.rs; los tres generan PNG idénticos byte a byte.
+namespace rewrite
+
+struct Image { w: u64, h: u64, alpha: bool, px: Vec<u8> }
+
+fn be32(p: [u8], i: u64) -> u32 { std.bytes.load_u32_be(p, i) }
+fn le32(p: [u8], i: u64) -> u32 { std.bytes.load_u32_le(p, i) }
+fn le64(p: [u8], i: u64) -> u64 { std.bytes.load_u64_le(p, i) }
+
+// ---------- CRC-32 (slicing-by-8) y Adler-32 ----------
+fn crc_tables() -> [u32; 2048] {
+    let t = [0u32; 2048]
+    for i in 0..256 {
+        let c = i.to_u32()
+        for _ in 0..8 { c = if (c & 1) != 0 { 0xEDB88320u32 ^ (c >> 1) } else { c >> 1 } }
+        t[i] = c
+    }
+    for i in 256..2048 {
+        let p = t[i - 256]
+        t[i] = (p >> 8) ^ t[(p & 255).to_u64()]
+    }
+    t
+}
+const CRC: [u32; 2048] = crc_tables()
+
+@overflow(wrap)
+fn crc32(p: [u8]) -> u32 {
+    let c = 0xffff_ffffu32
+    let i: u64 = 0
+    let n = p.len()
+    while i + 8 <= n {
+        let a = le32(p, i) ^ c
+        let b = le32(p, i + 4)
+        c = CRC[1792 + (a & 255).to_u64()] ^ CRC[1536 + ((a >> 8) & 255).to_u64()]
+            ^ CRC[1280 + ((a >> 16) & 255).to_u64()] ^ CRC[1024 + (a >> 24).to_u64()]
+            ^ CRC[768 + (b & 255).to_u64()] ^ CRC[512 + ((b >> 8) & 255).to_u64()]
+            ^ CRC[256 + ((b >> 16) & 255).to_u64()] ^ CRC[(b >> 24).to_u64()]
+        i += 8
+    }
+    while i < n { c = CRC[((c ^ p[i].to_u32()) & 255).to_u64()] ^ (c >> 8); i += 1 }
+    c ^ 0xffff_ffffu32
+}
+
+@overflow(wrap)
+fn adler32(p: [u8]) -> u32 {
+    let a: u32 = 1
+    let b: u32 = 0
+    let i: u64 = 0
+    while i < p.len() {
+        let end = std.num.min<u64>(i + 5552, p.len())
+        for x in p[i..end] { a += x.to_u32(); b += a }
+        i = end
+        a %= 65521
+        b %= 65521
+    }
+    (b << 16) | a
+}
+
+// ---------- Inflate ----------
+const FAST: u64 = 11
+struct Dec { fast: [u16; 2048], count: [u16; 16], sym: [u16; 288] } // fast: sym<<4 | len, 0 = código largo
+fn Dec.new() -> Dec { Dec { fast: [0u16; 2048], count: [0u16; 16], sym: [0u16; 288] } }
+
+fn rev(v: u32, n: u64) -> u32 {
+    let r: u32 = 0
+    let x = v
+    for _ in 0..n { r = (r << 1) | (x & 1); x >>= 1 }
+    r
+}
+
+@overflow(wrap)
+fn Dec.build(mut d: Dec, len: [u8]) {
+    d.fast = [0u16; 2048]
+    d.count = [0u16; 16]
+    for l in len { d.count[l.to_u64()] += 1 }
+    d.count[0] = 0
+    let next = [0u32; 16]
+    let off = [0u32; 16]
+    let code: u32 = 0
+    let o: u32 = 0
+    for l in 1..16 {
+        code = (code + d.count[l - 1].to_u32()) << 1
+        next[l] = code
+        off[l] = o
+        o += d.count[l].to_u32()
+    }
+    for i in 0..len.len() {
+        let l = len[i].to_u64()
+        if l == 0 { continue }
+        d.sym[off[l].to_u64()] = i.to_u16()
+        off[l] += 1
+        let c = next[l]
+        next[l] += 1
+        if l <= FAST {
+            let r = rev(c, l).to_u64()
+            while r < 2048 { d.fast[r] = ((i << 4) | l).to_u16(); r += 1 << l }
+        }
+    }
+}
+
+@derive(Copy)
+struct Bits { pos: u64, end: u64, buf: u64, cnt: u64 }
+
+@inline(always) @overflow(wrap)
+fn refill(mut b: Bits, data: [u8]) { // `data` lleva 16 bytes de relleno
+    assert b.pos <= b.end + 8
+    b.buf |= le64(data, b.pos) << b.cnt
+    b.pos += (63 - b.cnt) >> 3
+    b.cnt |= 56
+}
+@inline(always) @overflow(wrap)
+fn take(mut b: Bits, n: u64) -> u64 {
+    let v = b.buf & ((1u64 << n) - 1)
+    b.buf >>= n
+    b.cnt -= n
+    v
+}
+@inline(always) @overflow(wrap)
+fn dec_sym(d: Dec, mut b: Bits) -> u64 {
+    let e = d.fast[b.buf & 2047].to_u64()
+    if e != 0 { b.buf >>= e & 15; b.cnt -= e & 15; return e >> 4 }
+    dec_slow(d, mut b)
+}
+@cold @overflow(wrap)
+fn dec_slow(d: Dec, mut b: Bits) -> u64 {
+    let code: u64 = 0
+    let first: u64 = 0
+    let idx: u64 = 0
+    for l in 1..16 {
+        code |= take(mut b, 1)
+        let c = d.count[l].to_u64()
+        if code < first + c { return d.sym[idx + code - first].to_u64() }
+        idx += c
+        first = (first + c) << 1
+        code <<= 1
+    }
+    assert false
+    0
+}
+const LB: [u16; 29] = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258]
+const LX: [u8; 29] = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0]
+const DB: [u16; 30] = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577]
+const DX: [u8; 30] = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13]
+const ORD: [u8; 19] = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]
+
+@overflow(wrap)
+fn inflate_zlib(data: [u8], n: u64, mut out: [u8]) {
+    let lit = Dec.new()
+    let dst = Dec.new()
+    let b = Bits { pos: 2, end: n, buf: 0, cnt: 0 }
+    let cap = out.len()
+    let o: u64 = 0
+    let last = false
+    while !last {
+        refill(mut b, data)
+        last = take(mut b, 1) == 1
+        let ty = take(mut b, 2)
+        if ty == 0 {
+            let _ = take(mut b, b.cnt & 7)
+            let p = b.pos - (b.cnt >> 3)
+            b.buf = 0
+            b.cnt = 0
+            let len = data[p].to_u64() | (data[p + 1].to_u64() << 8)
+            p += 4
+            assert p + len <= n && o + len <= cap
+            for i in 0..len { out[o + i] = data[p + i] }
+            o += len
+            b.pos = p + len
+            continue
+        }
+        assert ty != 3
+        let len = [0u8; 320]
+        if ty == 1 {
+            for i in 0..288 { len[i] = if i < 144 { 8 } else if i < 256 { 9 } else if i < 280 { 7 } else { 8 } }
+            lit.build(len[0..288])
+            dst.build([5u8; 30])
+        } else {
+            let hl = take(mut b, 5) + 257
+            let hd = take(mut b, 5) + 1
+            let hc = take(mut b, 4) + 4
+            for i in 0..hc { refill(mut b, data); len[ORD[i].to_u64()] = take(mut b, 3).to_u8() }
+            lit.build(len[0..19])
+            for i in 0..19 { len[i] = 0 }
+            let i: u64 = 0
+            while i < hl + hd {
+                refill(mut b, data)
+                let s = dec_sym(lit, mut b)
+                let v: u8 = 0
+                let r: u64 = 1
+                if s < 16 { v = s.to_u8() }
+                else if s == 16 { v = len[i - 1]; r = 3 + take(mut b, 2) }
+                else if s == 17 { r = 3 + take(mut b, 3) }
+                else { r = 11 + take(mut b, 7) }
+                assert i + r <= hl + hd
+                for _ in 0..r { len[i] = v; i += 1 }
+            }
+            dst.build(len[hl..hl + hd])
+            lit.build(len[0..hl])
+        }
+        while true {
+            refill(mut b, data)
+            let s = dec_sym(lit, mut b)
+            while s < 256 && b.cnt >= 30 { out[o] = s.to_u8(); o += 1; s = dec_sym(lit, mut b) }
+            if s < 256 { out[o] = s.to_u8(); o += 1; continue }
+            if s == 256 { break }
+            s -= 257
+            refill(mut b, data)
+            let l = LB[s].to_u64() + take(mut b, LX[s].to_u64())
+            let ds = dec_sym(dst, mut b)
+            let d = DB[ds].to_u64() + take(mut b, DX[ds].to_u64())
+            assert d <= o && o + l <= cap
+            if d >= 8 && o + l + 8 <= cap {
+                let i: u64 = 0
+                while i < l { std.bytes.store_u64_le_slice(mut out, o + i, le64(out, o - d + i)); i += 8 }
+                o += l
+            } else {
+                for _ in 0..l { out[o] = out[o - d]; o += 1 }
+            }
+        }
+    }
+    let tail = b.pos - (b.cnt >> 3)
+    assert o == cap && tail + 4 <= n && be32(data, tail) == adler32(out)
+}
+
+// ---------- Decodificador PNG (8 bits, RGB/RGBA, sin entrelazado) ----------
+/// Fila actual en raw[c..c+n], fila anterior ya desfiltrada en raw[u..u+n].
+@overflow(wrap)
+fn unfilter(f: u8, mut raw: [u8], c: u64, u: u64, n: u64, bpp: u64) {
+    if f == 0 { return }
+    if f == 1 {
+        for i in bpp..n { raw[c + i] = raw[c + i] + raw[c + i - bpp] }
+    } else if f == 2 {
+        let i: u64 = 0
+        while i + 32 <= n {
+            std.simd.u8x32.store(std.simd.u8x32.load(raw, c + i) + std.simd.u8x32.load(raw, u + i), mut raw, c + i)
+            i += 32
+        }
+        while i < n { raw[c + i] = raw[c + i] + raw[u + i]; i += 1 }
+    } else if f == 3 {
+        for i in 0..bpp { raw[c + i] = raw[c + i] + (raw[u + i] >> 1) }
+        for i in bpp..n { raw[c + i] = raw[c + i] + ((raw[c + i - bpp].to_u32() + raw[u + i].to_u32()) >> 1).to_u8() }
+    } else {
+        assert f == 4
+        for i in 0..bpp { raw[c + i] = raw[c + i] + raw[u + i] }
+        for i in bpp..n {
+            let a = raw[c + i - bpp].to_i32()
+            let b = raw[u + i].to_i32()
+            let d = raw[u + i - bpp].to_i32()
+            let pa = abs(b - d)
+            let pb = abs(a - d)
+            let pc = abs(a + b - 2 * d)
+            let p = if pa <= pb && pa <= pc { a } else if pb <= pc { b } else { d }
+            raw[c + i] = raw[c + i] + p.to_u8()
+        }
+    }
+}
+@inline(always) @overflow(wrap)
+fn abs(x: i32) -> i32 { if x < 0 { -x } else { x } }
+
+@overflow(wrap)
+fn png_decode(file: [u8]) -> Image {
+    let n = file.len()
+    let sig = b"\x89PNG\r\n\x1a\n"
+    assert n >= 33 && file[0..8].eq(sig)
+    let w = be32(file, 16).to_u64()
+    let h = be32(file, 20).to_u64()
+    let alpha = file[25] == 6
+    assert file[24] == 8 && (file[25] == 2 || file[25] == 6) && file[28] == 0
+    let idat: Vec<u8> = Vec.with_capacity(n + 16)
+    let p: u64 = 8
+    while p + 12 <= n {
+        let len = be32(file, p).to_u64()
+        assert crc32(file[p + 4..p + 8 + len]) == be32(file, p + 8 + len)
+        if file[p + 4..p + 8].eq(b"IDAT") { idat.push_bytes(file[p + 8..p + 8 + len]) }
+        p += 12 + len
+    }
+    let zn = idat.len()
+    for _ in 0..16 { idat.push(0) }
+    let bpp: u64 = if alpha { 4 } else { 3 }
+    let row = w * bpp
+    let stride = row + 1
+    // Los primeros `row` bytes son la fila de ceros que precede a la primera.
+    let raw: Vec<u8> = Vec.filled(row + stride * h, 0)
+    let px: Vec<u8> = Vec.filled(w * h * 4, 0)
+    {
+        let r = raw.view_of_mut()
+        inflate_zlib(idat, zn, mut r[row..row + stride * h])
+        let out = px.view_of_mut()
+        let u: u64 = 0
+        for y in 0..h {
+            let c = row + y * stride + 1
+            unfilter(r[c - 1], mut r, c, u, row, bpp)
+            expand(r[c..c + row], mut out[y * w * 4..(y + 1) * w * 4], w, alpha)
+            u = c
+        }
+    }
+    Image { w, h, alpha, px: move px }
+}
+@overflow(wrap)
+fn expand(s: [u8], mut d: [u8], w: u64, alpha: bool) {
+    if alpha { std.slice.copy_from(mut d, s); return }
+    for x in 0..w {
+        d[x * 4] = s[x * 3]
+        d[x * 4 + 1] = s[x * 3 + 1]
+        d[x * 4 + 2] = s[x * 3 + 2]
+        d[x * 4 + 3] = 255
+    }
+}
+
+// ---------- Deflate: LZ77 voraz de una sonda + Huffman dinámico ----------
+const BLOCK: u64 = 65536
+
+@overflow(wrap)
+fn huff(freq: [u32], max: u64, mut len: [u8], mut code: [u16]) {
+    let n = freq.len()
+    let key: Vec<u32> = Vec.with_capacity(288)
+    let count = [0u32; 33]
+    for i in 0..n { len[i] = 0; if freq[i] != 0 { key.push((freq[i] << 9) | i.to_u32()) } }
+    let m = key.len()
+    if m == 0 { len[0] = 1; count[1] = 1 }
+    else if m == 1 { len[(key[0] & 511).to_u64()] = 1; count[1] = 1 }
+    else {
+        key.sort()
+        let w = [0u32; 576]
+        let parent = [0u32; 576]
+        for i in 0..m { w[i] = key[i] >> 9 }
+        let leaf: u64 = 0
+        let node = m
+        for end in m..2 * m - 1 {
+            let s: u32 = 0
+            for _ in 0..2 {
+                let pick: u64 = 0
+                if leaf < m && (node >= end || w[leaf] <= w[node]) { pick = leaf; leaf += 1 } else { pick = node; node += 1 }
+                s += w[pick]
+                parent[pick] = end.to_u32()
+            }
+            w[end] = s
+        }
+        w[2 * m - 2] = 0 // reutiliza w como profundidad
+        let i = 2 * m - 2
+        while i > 0 {
+            i -= 1
+            w[i] = w[parent[i].to_u64()] + 1
+            if i < m { count[std.num.min<u64>(w[i].to_u64(), max)] += 1 }
+        }
+        let total: u32 = 0
+        for l in 1..max + 1 { total += count[l] << (max - l).to_u32() }
+        while total > (1u32 << max.to_u32()) {
+            count[max] -= 1
+            let l = max - 1
+            while l > 0 {
+                if count[l] != 0 { count[l] -= 1; count[l + 1] += 2; break }
+                l -= 1
+            }
+            total -= 1
+        }
+        let at: u64 = 0
+        let l = max
+        while l > 0 {
+            for _ in 0..count[l] { len[(key[at] & 511).to_u64()] = l.to_u8(); at += 1 }
+            l -= 1
+        }
+    }
+    let next = [0u32; 17]
+    let c: u32 = 0
+    count[0] = 0
+    for l in 1..max + 1 { c = (c + count[l - 1]) << 1; next[l] = c }
+    for i in 0..n {
+        let l = len[i].to_u64()
+        if l != 0 { code[i] = rev(next[l], l).to_u16(); next[l] += 1 }
+    }
+}
+
+@derive(Copy)
+struct Wr { pos: u64, acc: u64, cnt: u64 }
+@inline(always) @overflow(wrap)
+fn put(mut w: Wr, v: u64, n: u64) { w.acc |= v << w.cnt; w.cnt += n }
+@inline(always) @overflow(wrap)
+fn flush(mut w: Wr, mut out: [u8]) {
+    std.bytes.store_u64_le_slice(mut out, w.pos, w.acc)
+    w.pos += w.cnt >> 3
+    w.acc >>= w.cnt & 56
+    w.cnt &= 7
+}
+@inline(always) @overflow(wrap)
+fn log2u(v: u64) -> u64 { 63 - v.leading_zeros() }
+@inline @overflow(wrap)
+fn len_code(l: u64) -> u64 { // l = longitud - 3
+    if l < 8 { return 257 + l }
+    if l == 255 { return 285 }
+    let k = log2u(l)
+    253 + k * 4 + ((l >> (k - 2)) & 3)
+}
+@inline @overflow(wrap)
+fn len_extra(l: u64) -> u64 { if l < 8 || l == 255 { 0 } else { log2u(l) - 2 } }
+@inline @overflow(wrap)
+fn dist_code(d: u64) -> u64 { // d = distancia - 1
+    if d < 4 { return d }
+    let k = log2u(d)
+    2 * k + ((d >> (k - 1)) & 1)
+}
+@inline @overflow(wrap)
+fn dist_extra(d: u64) -> u64 { if d < 4 { 0 } else { log2u(d) - 1 } }
+
+@overflow(wrap)
+fn write_block(mut w: Wr, mut out: [u8], tok: [u32], last: bool) {
+    let lf = [0u32; 286]
+    let df = [0u32; 30]
+    let cf = [0u32; 19]
+    let ll = [0u8; 286]
+    let dl = [0u8; 30]
+    let cl = [0u8; 19]
+    let lc = [0u16; 286]
+    let dc = [0u16; 30]
+    let cc = [0u16; 19]
+    for t in tok {
+        if t < 256 { lf[t.to_u64()] += 1 }
+        else { lf[len_code(((t >> 16) & 255).to_u64())] += 1; df[dist_code((t & 32767).to_u64())] += 1 }
+    }
+    lf[256] = 1
+    huff(lf, 15, mut ll, mut lc)
+    huff(df, 15, mut dl, mut dc)
+    let hl: u64 = 286
+    let hd: u64 = 30
+    while hl > 257 && ll[hl - 1] == 0 { hl -= 1 }
+    while hd > 1 && dl[hd - 1] == 0 { hd -= 1 }
+    let all = [0u8; 316]
+    for i in 0..hl { all[i] = ll[i] }
+    for i in 0..hd { all[hl + i] = dl[i] }
+    let rle: Vec<u64> = Vec.with_capacity(316) // símbolo | extra << 8
+    let i: u64 = 0
+    let tot = hl + hd
+    while i < tot {
+        let v = all[i]
+        let r: u64 = 1
+        while i + r < tot && all[i + r] == v { r += 1 }
+        i += r
+        if v == 0 {
+            while r >= 11 { let k = std.num.min<u64>(r, 138); rle.push(18 | ((k - 11) << 8)); r -= k }
+            if r >= 3 { rle.push(17 | ((r - 3) << 8)); r = 0 }
+        } else {
+            rle.push(v.to_u64())
+            r -= 1
+            while r >= 3 { let k = std.num.min<u64>(r, 6); rle.push(16 | ((k - 3) << 8)); r -= k }
+        }
+        for _ in 0..r { rle.push(v.to_u64()) }
+    }
+    for x in rle { cf[x & 255] += 1 }
+    huff(cf, 7, mut cl, mut cc)
+    let hc: u64 = 19
+    while hc > 4 && cl[ORD[hc - 1].to_u64()] == 0 { hc -= 1 }
+    put(mut w, (if last { 1 } else { 0 }) | 4, 3)
+    put(mut w, hl - 257, 5)
+    put(mut w, hd - 1, 5)
+    put(mut w, hc - 4, 4)
+    flush(mut w, mut out)
+    for j in 0..hc { put(mut w, cl[ORD[j].to_u64()].to_u64(), 3); flush(mut w, mut out) }
+    for x in rle {
+        let s = x & 255
+        put(mut w, cc[s].to_u64(), cl[s].to_u64())
+        put(mut w, x >> 8, if s < 16 { 0 } else if s == 16 { 2 } else if s == 17 { 3 } else { 7 })
+        flush(mut w, mut out)
+    }
+    for t in tok {
+        if t < 256 { put(mut w, lc[t.to_u64()].to_u64(), ll[t.to_u64()].to_u64()) }
+        else {
+            let l = ((t >> 16) & 255).to_u64()
+            let d = (t & 32767).to_u64()
+            let c = len_code(l)
+            let x = len_extra(l)
+            let e = dist_code(d)
+            let y = dist_extra(d)
+            put(mut w, lc[c].to_u64(), ll[c].to_u64())
+            put(mut w, l & ((1u64 << x) - 1), x)
+            put(mut w, dc[e].to_u64(), dl[e].to_u64())
+            put(mut w, d & ((1u64 << y) - 1), y)
+        }
+        flush(mut w, mut out)
+    }
+    put(mut w, lc[256].to_u64(), ll[256].to_u64())
+    flush(mut w, mut out)
+}
+
+/// Devuelve la longitud del flujo zlib escrito en `out`.
+@overflow(wrap)
+fn deflate_zlib(data: [u8], mut out: [u8]) -> u64 {
+    let n = data.len()
+    let head_v: Vec<u32> = Vec.filled(32768, 0)
+    let tok_v: Vec<u32> = Vec.filled(BLOCK, 0)
+    let head = head_v.view_of_mut()
+    let tok = tok_v.view_of_mut()
+    let nt: u64 = 0
+    out[0] = 0x78
+    out[1] = 0x01
+    let w = Wr { pos: 2, acc: 0, cnt: 0 }
+    let i: u64 = 0
+    let miss: u64 = 0
+    while i < n {
+        let len: u64 = 0
+        let dist: u64 = 0
+        if i + 8 <= n {
+            let v = le32(data, i)
+            let hh = ((v * 0x9E3779B1u32) >> 17).to_u64()
+            let cand = head[hh].to_u64()
+            head[hh] = (i + 1).to_u32()
+            if cand != 0 && i - (cand - 1) <= 32768 && le32(data, cand - 1) == v {
+                let c = cand - 1
+                let max = std.num.min<u64>(n - i, 258)
+                len = 4
+                dist = i - c
+                let done = false
+                while len + 8 <= max {
+                    let x = le64(data, i + len) ^ le64(data, c + len)
+                    if x != 0 { len += x.trailing_zeros() >> 3; done = true; break }
+                    len += 8
+                }
+                if !done { while len < max && data[i + len] == data[c + len] { len += 1 } }
+            }
+        }
+        if len != 0 {
+            tok[nt] = (1u32 << 31) | ((len - 3).to_u32() << 16) | (dist - 1).to_u32()
+            nt += 1
+            i += len
+            miss = 0
+            if nt == BLOCK { write_block(mut w, mut out, tok, false); nt = 0 }
+        } else {
+            let step = std.num.min<u64>(std.num.min<u64>(1 + (miss >> 5), 16), n - i)
+            miss += 1
+            for k in 0..step {
+                tok[nt] = data[i + k].to_u32()
+                nt += 1
+                if nt == BLOCK { write_block(mut w, mut out, tok, false); nt = 0 }
+            }
+            i += step
+        }
+    }
+    write_block(mut w, mut out, tok[0..nt], true)
+    if w.cnt != 0 { w.cnt = 8; flush(mut w, mut out) }
+    std.bytes.store_u32_be_slice(mut out, w.pos, adler32(data))
+    w.pos + 4
+}
+
+fn chunk(mut out: [u8], p: u64, tag: [u8; 4], len: u64) -> u64 { // datos ya en out[p+8..]
+    std.bytes.store_u32_be_slice(mut out, p, len.to_u32())
+    for i in 0..4 { out[p + 4 + i] = tag[i] }
+    let crc = crc32(out[p + 4..p + 8 + len])
+    std.bytes.store_u32_be_slice(mut out, p + 8 + len, crc)
+    p + 12 + len
+}
+
+/// Filtro Up fijo en todas las filas.
+@overflow(wrap)
+fn filter_up(cur: [u8], up: [u8], mut d: [u8]) {
+    let row = cur.len()
+    d[0] = 2
+    let i: u64 = 0
+    while i + 32 <= row {
+        std.simd.u8x32.store(std.simd.u8x32.load(cur, i) - std.simd.u8x32.load(up, i), mut d, i + 1)
+        i += 32
+    }
+    while i < row { d[i + 1] = cur[i] - up[i]; i += 1 }
+}
+@overflow(wrap)
+fn pack(s: [u8], mut b: [u8], w: u64, alpha: bool) {
+    if alpha { std.slice.copy_from(mut b, s); return }
+    for x in 0..w { b[x * 3] = s[x * 4]; b[x * 3 + 1] = s[x * 4 + 1]; b[x * 3 + 2] = s[x * 4 + 2] }
+}
+
+@overflow(wrap)
+fn png_encode(im: Image) -> Vec<u8> {
+    let bpp: u64 = if im.alpha { 4 } else { 3 }
+    let row = im.w * bpp
+    let stride = row + 1
+    let rn = stride * im.h
+    let raw: Vec<u8> = Vec.filled(rn, 0)
+    let a: Vec<u8> = Vec.filled(row, 0)
+    let b: Vec<u8> = Vec.filled(row, 0)
+    for y in 0..im.h {
+        let s = im.px[y * im.w * 4..(y + 1) * im.w * 4]
+        if y % 2 == 0 {
+            pack(s, mut b, im.w, im.alpha)
+            filter_up(b, a, mut raw.slice_mut(y * stride, (y + 1) * stride))
+        } else {
+            pack(s, mut a, im.w, im.alpha)
+            filter_up(a, b, mut raw.slice_mut(y * stride, (y + 1) * stride))
+        }
+    }
+    let out: Vec<u8> = Vec.filled(rn + rn / 8 + 4096, 0)
+    let len: u64 = 0
+    {
+        let o = out.view_of_mut()
+        let sig = b"\x89PNG\r\n\x1a\n"
+        for i in 0..8 { o[i] = sig[i] }
+        std.bytes.store_u32_be_slice(mut o, 16, im.w.to_u32())
+        std.bytes.store_u32_be_slice(mut o, 20, im.h.to_u32())
+        o[24] = 8
+        o[25] = if im.alpha { 6 } else { 2 }
+        let p = chunk(mut o, 8, b"IHDR", 13)
+        let z = deflate_zlib(raw, mut o[p + 8..])
+        p = chunk(mut o, p, b"IDAT", z)
+        len = chunk(mut o, p, b"IEND", 0)
+    }
+    out.truncate(len)
+    out
+}
+
+// ---------- Kernel: gaussiano separable en punto fijo, AVX2 vía std.simd ----------
+const RADIUS: u64 = 15
+const SIGMA: f64 = 5.0
+const PAD: u64 = 60 // RADIUS * 4
+
+fn weights() -> [i16; 16] {
+    let g = [0.0f64; 16]
+    let s: f64 = 0.0
+    for i in 0..16 {
+        g[i] = std.f64.exp(-((i * i).to_f64()) / (2.0f64 * SIGMA * SIGMA))
+        s += if i == 0 { g[i] } else { 2.0f64 * g[i] }
+    }
+    let wt = [0i16; 16]
+    let sum: i32 = 0
+    for i in 1..16 {
+        wt[i] = std.f64.floor(g[i] / s * 16384.0f64 + 0.5f64).to_i16()
+        sum += 2 * wt[i].to_i32()
+    }
+    wt[0] = (16384 - sum).to_i16()
+    wt
+}
+
+/// vpunpcklwd / vpunpckhwd / vpackssdw: std.simd no los nombra; LLVM los reconoce.
+@inline(always)
+fn zip_lo(a: simd<i16, 16>, b: simd<i16, 16>) -> simd<i16, 16> {
+    let x = a.to_array()
+    let y = b.to_array()
+    std.simd.i16x16.from_array([x[0], y[0], x[1], y[1], x[2], y[2], x[3], y[3], x[8], y[8], x[9], y[9], x[10], y[10], x[11], y[11]])
+}
+@inline(always)
+fn zip_hi(a: simd<i16, 16>, b: simd<i16, 16>) -> simd<i16, 16> {
+    let x = a.to_array()
+    let y = b.to_array()
+    std.simd.i16x16.from_array([x[4], y[4], x[5], y[5], x[6], y[6], x[7], y[7], x[12], y[12], x[13], y[13], x[14], y[14], x[15], y[15]])
+}
+/// Los carriles ya caben en i16.
+@inline(always)
+fn pack16(lo: simd<i32, 8>, hi: simd<i32, 8>) -> simd<i16, 16> {
+    let x = lo.to_array()
+    let y = hi.to_array()
+    std.simd.i16x16.from_array([
+        x[0].to_i16(), x[1].to_i16(), x[2].to_i16(), x[3].to_i16(), y[0].to_i16(), y[1].to_i16(), y[2].to_i16(), y[3].to_i16(),
+        x[4].to_i16(), x[5].to_i16(), x[6].to_i16(), x[7].to_i16(), y[4].to_i16(), y[5].to_i16(), y[6].to_i16(), y[7].to_i16(),
+    ])
+}
+/// 2 x i32x8 (carriles 0..255, en el orden que dejan zip_lo/zip_hi) -> 16 bytes en orden lineal.
+/// Misma técnica que `store_u8lanes16_unpck` del paquete `image`: con from_array + to_u8, LLVM
+/// generaba extracciones byte a byte (vpextrb) y el kernel perdía un tercio de su velocidad.
+@inline(always)
+fn pack8(lo: simd<i32, 8>, hi: simd<i32, 8>) -> simd<u8, 16> {
+    let buf = [0u8; 32]
+    std.simd.i32x8.store(lo | (hi << std.simd.i32x8.splat(8)), mut buf, 0)
+    let m0 = std.simd.u8x16.from_array([0, 4, 8, 12, 1, 5, 9, 13, 16, 16, 16, 16, 16, 16, 16, 16])
+    let m1 = std.simd.u8x16.from_array([16, 16, 16, 16, 16, 16, 16, 16, 0, 4, 8, 12, 1, 5, 9, 13])
+    std.simd.u8x16.swizzle(std.simd.u8x16.load(buf, 0), m0) | std.simd.u8x16.swizzle(std.simd.u8x16.load(buf, 16), m1)
+}
+@inline(always)
+fn ld(src: [u8], at: u64) -> simd<i16, 16> { std.simd.i16x16.widen_u8(std.simd.u8x16.load(src, at)) }
+
+// Las 31 filas se recortan una vez a `row` bytes: con `x + 16 <= row` el compilador demuestra que
+// todas las cargas están dentro y elimina sus comprobaciones. Es el estilo del paquete `image` oficial.
+@overflow(wrap)
+fn vertical(src: [u8], row: u64, up: [u64; 16], dn: [u64; 16], wv: [simd<i16, 16>; 8], mut tmp: [i16]) {
+    let c = src[up[0]..up[0] + row]
+    let u1 = src[up[1]..up[1] + row]; let d1 = src[dn[1]..dn[1] + row]
+    let u2 = src[up[2]..up[2] + row]; let d2 = src[dn[2]..dn[2] + row]
+    let u3 = src[up[3]..up[3] + row]; let d3 = src[dn[3]..dn[3] + row]
+    let u4 = src[up[4]..up[4] + row]; let d4 = src[dn[4]..dn[4] + row]
+    let u5 = src[up[5]..up[5] + row]; let d5 = src[dn[5]..dn[5] + row]
+    let u6 = src[up[6]..up[6] + row]; let d6 = src[dn[6]..dn[6] + row]
+    let u7 = src[up[7]..up[7] + row]; let d7 = src[dn[7]..dn[7] + row]
+    let u8 = src[up[8]..up[8] + row]; let d8 = src[dn[8]..dn[8] + row]
+    let u9 = src[up[9]..up[9] + row]; let d9 = src[dn[9]..dn[9] + row]
+    let u10 = src[up[10]..up[10] + row]; let d10 = src[dn[10]..dn[10] + row]
+    let u11 = src[up[11]..up[11] + row]; let d11 = src[dn[11]..dn[11] + row]
+    let u12 = src[up[12]..up[12] + row]; let d12 = src[dn[12]..dn[12] + row]
+    let u13 = src[up[13]..up[13] + row]; let d13 = src[dn[13]..dn[13] + row]
+    let u14 = src[up[14]..up[14] + row]; let d14 = src[dn[14]..dn[14] + row]
+    let u15 = src[up[15]..up[15] + row]; let d15 = src[dn[15]..dn[15] + row]
+    let w0 = wv[0]; let w1 = wv[1]; let w2 = wv[2]; let w3 = wv[3]
+    let w4 = wv[4]; let w5 = wv[5]; let w6 = wv[6]; let w7 = wv[7]
+    let rv = std.simd.i32x8.splat(128)
+    let s = std.simd.i32x8.splat(8)
+    let x: u64 = 0
+    while x + 16 <= row {
+        let a0 = ld(c, x); let b0 = ld(u1, x) + ld(d1, x)
+        let lo = rv + zip_lo(a0, b0).madd(w0)
+        let hi = rv + zip_hi(a0, b0).madd(w0)
+        let a1 = ld(u2, x) + ld(d2, x); let b1 = ld(u3, x) + ld(d3, x)
+        lo = lo + zip_lo(a1, b1).madd(w1); hi = hi + zip_hi(a1, b1).madd(w1)
+        let a2 = ld(u4, x) + ld(d4, x); let b2 = ld(u5, x) + ld(d5, x)
+        lo = lo + zip_lo(a2, b2).madd(w2); hi = hi + zip_hi(a2, b2).madd(w2)
+        let a3 = ld(u6, x) + ld(d6, x); let b3 = ld(u7, x) + ld(d7, x)
+        lo = lo + zip_lo(a3, b3).madd(w3); hi = hi + zip_hi(a3, b3).madd(w3)
+        let a4 = ld(u8, x) + ld(d8, x); let b4 = ld(u9, x) + ld(d9, x)
+        lo = lo + zip_lo(a4, b4).madd(w4); hi = hi + zip_hi(a4, b4).madd(w4)
+        let a5 = ld(u10, x) + ld(d10, x); let b5 = ld(u11, x) + ld(d11, x)
+        lo = lo + zip_lo(a5, b5).madd(w5); hi = hi + zip_hi(a5, b5).madd(w5)
+        let a6 = ld(u12, x) + ld(d12, x); let b6 = ld(u13, x) + ld(d13, x)
+        lo = lo + zip_lo(a6, b6).madd(w6); hi = hi + zip_hi(a6, b6).madd(w6)
+        let a7 = ld(u14, x) + ld(d14, x); let b7 = ld(u15, x) + ld(d15, x)
+        lo = lo + zip_lo(a7, b7).madd(w7); hi = hi + zip_hi(a7, b7).madd(w7)
+        std.simd.i16x16.store_slice(pack16(lo >> s, hi >> s), mut tmp, PAD + x)
+        x = if x + 16 == row || x + 32 <= row { x + 16 } else { row - 16 }
+    }
+}
+
+@inline(always)
+fn i16x16_at(q: [i16], i: u64) -> simd<i16, 16> { std.simd.i16x16.load_slice(q, i) }
+
+@overflow(wrap)
+fn horizontal(tmp: [i16], row: u64, wv: [simd<i16, 16>; 8], mut d: [u8]) {
+    let rh = std.simd.i32x8.splat(1 << 19)
+    let s = std.simd.i32x8.splat(20)
+    let x: u64 = 0
+    while x + 16 <= row {
+        let q = tmp[x..x + 136] // PAD a cada lado de 16 elementos: una comprobación para las 31 cargas
+        let a0 = i16x16_at(q, 60); let b0 = i16x16_at(q, 56) + i16x16_at(q, 64)
+        let lo = rh + zip_lo(a0, b0).madd(wv[0])
+        let hi = rh + zip_hi(a0, b0).madd(wv[0])
+        let a1 = i16x16_at(q, 52) + i16x16_at(q, 68); let b1 = i16x16_at(q, 48) + i16x16_at(q, 72)
+        lo = lo + zip_lo(a1, b1).madd(wv[1]); hi = hi + zip_hi(a1, b1).madd(wv[1])
+        let a2 = i16x16_at(q, 44) + i16x16_at(q, 76); let b2 = i16x16_at(q, 40) + i16x16_at(q, 80)
+        lo = lo + zip_lo(a2, b2).madd(wv[2]); hi = hi + zip_hi(a2, b2).madd(wv[2])
+        let a3 = i16x16_at(q, 36) + i16x16_at(q, 84); let b3 = i16x16_at(q, 32) + i16x16_at(q, 88)
+        lo = lo + zip_lo(a3, b3).madd(wv[3]); hi = hi + zip_hi(a3, b3).madd(wv[3])
+        let a4 = i16x16_at(q, 28) + i16x16_at(q, 92); let b4 = i16x16_at(q, 24) + i16x16_at(q, 96)
+        lo = lo + zip_lo(a4, b4).madd(wv[4]); hi = hi + zip_hi(a4, b4).madd(wv[4])
+        let a5 = i16x16_at(q, 20) + i16x16_at(q, 100); let b5 = i16x16_at(q, 16) + i16x16_at(q, 104)
+        lo = lo + zip_lo(a5, b5).madd(wv[5]); hi = hi + zip_hi(a5, b5).madd(wv[5])
+        let a6 = i16x16_at(q, 12) + i16x16_at(q, 108); let b6 = i16x16_at(q, 8) + i16x16_at(q, 112)
+        lo = lo + zip_lo(a6, b6).madd(wv[6]); hi = hi + zip_hi(a6, b6).madd(wv[6])
+        let a7 = i16x16_at(q, 4) + i16x16_at(q, 116); let b7 = i16x16_at(q, 0) + i16x16_at(q, 120)
+        lo = lo + zip_lo(a7, b7).madd(wv[7]); hi = hi + zip_hi(a7, b7).madd(wv[7])
+        std.simd.u8x16.store(pack8(lo >> s, hi >> s), mut d, x)
+        x = if x + 16 == row || x + 32 <= row { x + 16 } else { row - 16 }
+    }
+}
+
+@overflow(wrap)
+fn blur(src: [u8], w: u64, h: u64, mut dst: [u8]) {
+    let row = w * 4
+    assert row >= 16 && src.len() == row * h && dst.len() == row * h
+    let wt = weights()
+    let wv = [std.simd.i16x16.splat(0); 8]
+    for k in 0..8 {
+        let p = [0i16; 16]
+        for i in 0..8 { p[2 * i] = wt[2 * k]; p[2 * i + 1] = wt[2 * k + 1] }
+        wv[k] = std.simd.i16x16.from_array(p)
+    }
+    let tmp_v: Vec<i16> = Vec.filled(row + 2 * PAD, 0)
+    let tmp = tmp_v.view_of_mut()
+    for y in 0..h {
+        let up = [0u64; 16]
+        let dn = [0u64; 16]
+        for k in 0..16 {
+            up[k] = (if y >= k { y - k } else { 0 }) * row
+            dn[k] = (if y + k < h { y + k } else { h - 1 }) * row
+        }
+        vertical(src, row, up, dn, wv, mut tmp)
+        for i in 0..PAD { tmp[i] = tmp[PAD + (i & 3)]; tmp[PAD + row + i] = tmp[PAD + row - 4 + (i & 3)] }
+        horizontal(tmp, row, wv, mut dst[y * row..(y + 1) * row])
+    }
+}
+
+// ---------- CLI ----------
+fn base(path: str) -> str {
+    let parts = path.split("/")
+    parts[parts.len() - 1].clone()
+}
+
+fn run(args: Vec<str>) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    for i in 2..args.len() {
+        let name = base(args[i])
+        let t0 = std.perf.now_ns()
+        let im = png_decode(std.sys.Fs.read(args[i])?)
+        let t1 = std.perf.now_ns()
+        if args[0] == "full" {
+            let out: Vec<u8> = Vec.filled(im.px.len(), 0)
+            blur(im.px, im.w, im.h, mut out)
+            let t2 = std.perf.now_ns()
+            let png = png_encode(Image { w: im.w, h: im.h, alpha: im.alpha, px: move out })
+            std.sys.Fs.write("${args[1]}/$name", png)?
+            let t3 = std.perf.now_ns()
+            std.sys.Stdio.write_out("full,$name,${t1 - t0},${t2 - t1},${t3 - t2}\n")?
+        } else {
+            let reps = std.num.parse_u64(args[1]) ?? 1
+            let out: Vec<u8> = Vec.filled(im.px.len(), 0)
+            for r in 0..reps + 1 { // r = 0: calentamiento
+                let a = std.perf.now_ns()
+                blur(im.px, im.w, im.h, mut out)
+                let ns = std.perf.now_ns() - a
+                let _ = out[0].black_box()
+                if r > 0 { std.sys.Stdio.write_out("kernel,$name,${r - 1},$ns\n")? }
+            }
+        }
+    }
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.len() < 3 { std.sys.Stdio.eprintln("uso: full OUTDIR png... | kernel N png..."); return 2 }
+        try { run(args)?; 0 } catch {
+            std.sys.IoError { path, .. } => { std.sys.Stdio.eprintln("error de E/S: $path"); 1 }
+        }
+    }
+}

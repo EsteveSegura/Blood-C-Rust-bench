@@ -1,0 +1,90 @@
+/// Blood "como lo haría cualquiera": paquete oficial `image` para el PNG (no trae blur) y el mismo
+/// gaussiano separable de libro que c/simple.c, bucle a bucle.
+namespace simple
+
+const RADIUS: i64 = 15 // 31 taps: lo que calcula el crate `image` para sigma=5
+const SIGMA: f32 = 5.0
+
+@overflow(wrap)
+fn clampi(v: i64, hi: i64) -> u64 { if v < 0 { 0 } else if v > hi { hi.to_u64() } else { v.to_u64() } }
+
+@overflow(wrap)
+fn blur(src: [u8], w: u64, h: u64) -> Vec<u8> {
+    let k = [0.0f32; 31]
+    let sum: f32 = 0.0
+    for i in 0..31 {
+        let d = (i.to_i64() - RADIUS).to_f32()
+        k[i] = std.f32.exp(-(d * d) / (2.0f32 * SIGMA * SIGMA))
+        sum += k[i]
+    }
+    for i in 0..31 { k[i] = k[i] / sum }
+
+    let tmp: Vec<f32> = Vec.filled(w * h * 4, 0.0)
+    let dst: Vec<u8> = Vec.filled(w * h * 4, 0)
+    for y in 0..h {
+        for x in 0..w {
+            let acc = [0.0f32; 4]
+            for i in 0..31 {
+                let p = (y * w + clampi(x.to_i64() + i.to_i64() - RADIUS, w.to_i64() - 1)) * 4
+                for c in 0..4 { acc[c] += k[i] * src[p + c].to_f32() }
+            }
+            for c in 0..4 { tmp[(y * w + x) * 4 + c] = acc[c] }
+        }
+    }
+    for y in 0..h {
+        for x in 0..w {
+            let acc = [0.0f32; 4]
+            for i in 0..31 {
+                let p = (clampi(y.to_i64() + i.to_i64() - RADIUS, h.to_i64() - 1) * w + x) * 4
+                for c in 0..4 { acc[c] += k[i] * tmp[p + c] }
+            }
+            for c in 0..4 { dst[(y * w + x) * 4 + c] = (acc[c] + 0.5f32).to_u8() }
+        }
+    }
+    dst
+}
+
+fn base(path: str) -> str {
+    let parts = path.split("/")
+    parts[parts.len() - 1].clone()
+}
+
+fn run(args: Vec<str>) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, image.Error } {
+    for i in 2..args.len() {
+        let name = base(args[i])
+        let t0 = std.perf.now_ns()
+        let im = image.png_decode(std.sys.Fs.read(args[i])?, image.Caps.default(), .Libpng)?
+        let t1 = std.perf.now_ns()
+        let w = im.w.to_u64()
+        let h = im.h.to_u64()
+        if args[0] == "full" {
+            let out = blur(im.pixels, w, h)
+            let t2 = std.perf.now_ns()
+            // png_encode ya escribe RGB si toda la imagen es opaca y RGBA si no.
+            let png = image.png_encode(image.Image { w: im.w, h: im.h, pixels: move out })?
+            std.sys.Fs.write("${args[1]}/$name", png)?
+            let t3 = std.perf.now_ns()
+            std.sys.Stdio.write_out("full,$name,${t1 - t0},${t2 - t1},${t3 - t2}\n")?
+        } else {
+            let reps = std.num.parse_u64(args[1]) ?? 1
+            for r in 0..reps + 1 { // r = 0: calentamiento
+                let a = std.perf.now_ns()
+                let out = blur(im.pixels, w, h)
+                let ns = std.perf.now_ns() - a
+                let _ = out[0].black_box()
+                if r > 0 { std.sys.Stdio.write_out("kernel,$name,${r - 1},$ns\n")? }
+            }
+        }
+    }
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.len() < 3 { std.sys.Stdio.eprintln("uso: full OUTDIR png... | kernel N png..."); return 2 }
+        try { run(args)?; 0 } catch {
+            std.sys.IoError { path, .. } => { std.sys.Stdio.eprintln("error de E/S: $path"); 1 }
+            e => { std.sys.Stdio.eprintln("error PNG: $e"); 1 }
+        }
+    }
+}

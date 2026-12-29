@@ -1,0 +1,16 @@
+# Compilados
+bin/
+out/
+target/
+*.o
+__pycache__/
+*.pyc
+
+# Entrada regenerable con scripts/gen_images.py
+images/
+
+# Secretos y sistema
+.env*
+*.pem
+*.key
+.DS_Store
