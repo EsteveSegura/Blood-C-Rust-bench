@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera el set fijo de 50 PNG (determinista: semilla fija, sin descargas). Uso: gen_images.py OUTDIR"""
+"""Generates the fixed set of 50 PNGs (deterministic: fixed seed, no downloads). Usage: gen_images.py OUTDIR"""
 import sys, os, hashlib
 import numpy as np
 from multiprocessing import Pool
@@ -8,7 +8,7 @@ OUT = sys.argv[1]
 SIZES = [(1920, 1080)] * 34 + [(2560, 1440)] * 11 + [(3840, 2160)] * 5
 
 def octaves(rng, w, h, lo, hi, decay):
-    """Ruido fractal 0..1: suma de rejillas aleatorias reescaladas (aprox. espectro 1/f de una foto)."""
+    """Fractal noise 0..1: sum of rescaled random grids (approximates the 1/f spectrum of a photo)."""
     acc = np.zeros((h, w), np.float32); amp = 1.0; tot = 0
     for o in range(lo, hi):
         g = rng.random((max(2, h * 2**o // 1024 + 2), max(2, w * 2**o // 1024 + 2)), dtype=np.float32)
@@ -18,7 +18,7 @@ def octaves(rng, w, h, lo, hi, decay):
 def photo(rng, w, h):
     base = octaves(rng, w, h, 2, 10, 0.55)
     ch = [np.clip((base * .75 + octaves(rng, w, h, 1, 5, .5) * .25 - .5) * 2.2 + .5, 0, 1) for _ in range(3)]
-    noise = rng.normal(0, 2.0, (h, w, 1)).astype(np.float32)  # grano de sensor
+    noise = rng.normal(0, 2.0, (h, w, 1)).astype(np.float32)  # sensor grain
     return np.clip(np.stack(ch, -1) * 255 + noise, 0, 255).astype(np.uint8)
 
 def ui(rng, w, h):

@@ -1,13 +1,13 @@
-50 imágenes; referencia: c_simple
-c_simple                 dif. máx 0  media 0.0000  distintos 0.00%  PNG total 87.8 MB
-c_simple_v3              dif. máx 1  media 0.0000  distintos 0.00%  PNG total 87.8 MB
-rust_simple              dif. máx 1  media 0.0926  distintos 9.26%  PNG total 123.3 MB
-rust_simple_v3           dif. máx 1  media 0.0926  distintos 9.26%  PNG total 123.3 MB
-rust_naive_v3            dif. máx 0  media 0.0000  distintos 0.00%  PNG total 123.0 MB
-blood_simple             dif. máx 1  media 0.0000  distintos 0.00%  PNG total 77.8 MB
-blood_simple_generic     dif. máx 1  media 0.0000  distintos 0.00%  PNG total 77.8 MB
-c_rewrite                dif. máx 1  media 0.0013  distintos 0.13%  PNG total 126.3 MB
-rust_rewrite             dif. máx 1  media 0.0013  distintos 0.13%  PNG total 126.3 MB
-blood_rewrite            dif. máx 1  media 0.0013  distintos 0.13%  PNG total 126.3 MB
-blood_rewrite_generic    dif. máx 1  media 0.0013  distintos 0.13%  PNG total 126.3 MB
-PNG de las cuatro reescrituras idénticos byte a byte: True
+50 images; reference: c_simple
+c_simple                 max diff 0  mean 0.0000  different 0.00%  total PNG 87.8 MB
+c_simple_v3              max diff 1  mean 0.0000  different 0.00%  total PNG 87.8 MB
+rust_simple              max diff 1  mean 0.0926  different 9.26%  total PNG 123.3 MB
+rust_simple_v3           max diff 1  mean 0.0926  different 9.26%  total PNG 123.3 MB
+rust_naive_v3            max diff 0  mean 0.0000  different 0.00%  total PNG 123.0 MB
+blood_simple             max diff 1  mean 0.0000  different 0.00%  total PNG 77.8 MB
+blood_simple_generic     max diff 1  mean 0.0000  different 0.00%  total PNG 77.8 MB
+c_rewrite                max diff 1  mean 0.0013  different 0.13%  total PNG 126.3 MB
+rust_rewrite             max diff 1  mean 0.0013  different 0.13%  total PNG 126.3 MB
+blood_rewrite            max diff 1  mean 0.0013  different 0.13%  total PNG 126.3 MB
+blood_rewrite_generic    max diff 1  mean 0.0013  different 0.13%  total PNG 126.3 MB
+PNGs from the four rewrites byte-for-byte identical: True

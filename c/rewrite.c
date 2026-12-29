@@ -1,5 +1,5 @@
-// C "reescrito": sin librerías. Mismo diseño, constantes y orden de operaciones que
-// blood/rewrite.blood y rust-rewrite/src/main.rs; los tres generan PNG idénticos byte a byte.
+// C "rewrite": no libraries. Same design, constants and order of operations as
+// blood-rewrite/main.blood and rust-rewrite/src/main.rs; all three produce byte-for-byte identical PNGs.
 #include "common.h"
 #include <immintrin.h>
 #include <math.h>
@@ -9,7 +9,7 @@ static inline void put_be32(uint8_t *p, uint32_t v) { p[0] = v >> 24; p[1] = v >
 static inline uint64_t le64(const uint8_t *p) { uint64_t v; memcpy(&v, p, 8); return v; }
 static inline uint32_t le32(const uint8_t *p) { uint32_t v; memcpy(&v, p, 4); return v; }
 
-// ---------- CRC-32 (slicing-by-8) y Adler-32 ----------
+// ---------- CRC-32 (slicing-by-8) and Adler-32 ----------
 static uint32_t crc_t[8][256];
 static void crc_init(void) {
   for (uint32_t i = 0; i < 256; i++) { uint32_t c = i; for (int k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320u ^ (c >> 1) : c >> 1; crc_t[0][i] = c; }
@@ -38,7 +38,7 @@ static uint32_t adler32(const uint8_t *p, size_t n) {
 
 // ---------- Inflate ----------
 #define FAST 11
-typedef struct { uint16_t fast[1 << FAST]; uint16_t count[16]; uint16_t sym[288]; } Dec; // fast: sym<<4 | len, 0 = código largo
+typedef struct { uint16_t fast[1 << FAST]; uint16_t count[16]; uint16_t sym[288]; } Dec; // fast: sym<<4 | len, 0 = long code
 static uint32_t rev(uint32_t v, int n) { uint32_t r = 0; for (int i = 0; i < n; i++) { r = r << 1 | (v & 1); v >>= 1; } return r; }
 static void dec_build(Dec *d, const uint8_t *len, int n) {
   uint16_t next[16], off[16];
@@ -54,9 +54,9 @@ static void dec_build(Dec *d, const uint8_t *len, int n) {
     if (l <= FAST) for (uint32_t r = rev(c, l); r < 1 << FAST; r += 1u << l) d->fast[r] = i << 4 | l;
   }
 }
-typedef struct { const uint8_t *in; size_t pos, end; uint64_t buf; uint32_t cnt; } Bits; // `in` lleva 16 bytes de relleno
+typedef struct { const uint8_t *in; size_t pos, end; uint64_t buf; uint32_t cnt; } Bits; // `in` carries 16 bytes of padding
 static inline void refill(Bits *b) {
-  if (b->pos > b->end + 8) die("inflate: fin inesperado");
+  if (b->pos > b->end + 8) die("inflate: unexpected end");
   b->buf |= le64(b->in + b->pos) << b->cnt; b->pos += (63 - b->cnt) >> 3; b->cnt |= 56;
 }
 static inline uint32_t take(Bits *b, uint32_t n) { uint32_t v = b->buf & ((1ull << n) - 1); b->buf >>= n; b->cnt -= n; return v; }
@@ -70,7 +70,7 @@ static inline uint32_t dec_sym(const Dec *d, Bits *b) {
     if (code < first + c) return d->sym[idx + code - first];
     idx += c; first = (first + c) << 1; code <<= 1;
   }
-  die("inflate: código inválido"); return 0;
+  die("inflate: invalid code"); return 0;
 }
 static const uint16_t LB[29] = {3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258};
 static const uint8_t LX[29] = {0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0};
@@ -90,11 +90,11 @@ static void inflate_zlib(const uint8_t *in, size_t n, uint8_t *out, size_t cap) 
       take(&b, b.cnt & 7);
       size_t p = b.pos - (b.cnt >> 3); b.buf = 0; b.cnt = 0;
       size_t len = in[p] | in[p + 1] << 8; p += 4;
-      if (p + len > n || o + len > cap) die("inflate: bloque stored");
+      if (p + len > n || o + len > cap) die("inflate: stored block");
       memcpy(out + o, in + p, len); o += len; b.pos = p + len;
       continue;
     }
-    if (type == 3) die("inflate: tipo");
+    if (type == 3) die("inflate: type");
     uint8_t len[320] = {0};
     if (type == 1) {
       for (int i = 0; i < 288; i++) len[i] = i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8;
@@ -109,10 +109,10 @@ static void inflate_zlib(const uint8_t *in, size_t n, uint8_t *out, size_t cap) 
         refill(&b);
         uint32_t s = dec_sym(&lit, &b), v = 0, r = 1;
         if (s < 16) v = s;
-        else if (s == 16) { if (!i) die("inflate: repetición"); v = len[i - 1]; r = 3 + take(&b, 2); }
+        else if (s == 16) { if (!i) die("inflate: repeat"); v = len[i - 1]; r = 3 + take(&b, 2); }
         else if (s == 17) r = 3 + take(&b, 3);
         else r = 11 + take(&b, 7);
-        if (i + r > hl + hd) die("inflate: longitudes");
+        if (i + r > hl + hd) die("inflate: lengths");
         while (r--) len[i++] = v;
       }
       dec_build(&dst, len + hl, hd);
@@ -121,15 +121,15 @@ static void inflate_zlib(const uint8_t *in, size_t n, uint8_t *out, size_t cap) 
     for (;;) {
       refill(&b);
       uint32_t s = dec_sym(&lit, &b);
-      while (s < 256 && b.cnt >= 30) { if (o >= cap) die("inflate: salida"); out[o++] = s; s = dec_sym(&lit, &b); }
-      if (s < 256) { if (o >= cap) die("inflate: salida"); out[o++] = s; continue; }
+      while (s < 256 && b.cnt >= 30) { if (o >= cap) die("inflate: output"); out[o++] = s; s = dec_sym(&lit, &b); }
+      if (s < 256) { if (o >= cap) die("inflate: output"); out[o++] = s; continue; }
       if (s == 256) break;
-      s -= 257; if (s > 28) die("inflate: longitud");
+      s -= 257; if (s > 28) die("inflate: length");
       refill(&b);
       uint32_t l = LB[s] + take(&b, LX[s]);
-      uint32_t ds = dec_sym(&dst, &b); if (ds > 29) die("inflate: distancia");
+      uint32_t ds = dec_sym(&dst, &b); if (ds > 29) die("inflate: distance");
       size_t d = DB[ds] + take(&b, DX[ds]);
-      if (d > o || o + l > cap) die("inflate: rango");
+      if (d > o || o + l > cap) die("inflate: range");
       if (d >= 8 && o + l + 8 <= cap) {
         for (uint32_t i = 0; i < l; i += 8) memcpy(out + o + i, out + o - d + i, 8);
         o += l;
@@ -140,7 +140,7 @@ static void inflate_zlib(const uint8_t *in, size_t n, uint8_t *out, size_t cap) 
   if (o != cap || tail + 4 > n || be32(in + tail) != adler32(out, cap)) die("inflate: adler");
 }
 
-// ---------- Decodificador PNG (8 bits, RGB/RGBA, sin entrelazado) ----------
+// ---------- PNG decoder (8-bit, RGB/RGBA, non-interlaced) ----------
 static void unfilter(uint8_t f, uint8_t *cur, const uint8_t *up, size_t n, size_t bpp) {
   switch (f) {
     case 0: return;
@@ -163,22 +163,22 @@ static void unfilter(uint8_t f, uint8_t *cur, const uint8_t *up, size_t n, size_
         cur[i] += pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
       }
       return;
-    default: die("png: filtro");
+    default: die("png: filter");
   }
 }
 
 static uint8_t *read_file(const char *path, size_t *n) {
   FILE *f = fopen(path, "rb"); if (!f) die(path);
   fseek(f, 0, SEEK_END); *n = ftell(f); rewind(f);
-  uint8_t *b = xmalloc(*n); if (fread(b, 1, *n, f) != *n) die("lectura"); fclose(f); return b;
+  uint8_t *b = xmalloc(*n); if (fread(b, 1, *n, f) != *n) die("read"); fclose(f); return b;
 }
 
 Image png_read(const char *path) {
   if (!crc_t[0][1]) crc_init();
   size_t n; uint8_t *file = read_file(path, &n), *idat = xmalloc(n + 16);
-  if (n < 33 || memcmp(file, "\x89PNG\r\n\x1a\n", 8)) die("png: firma");
+  if (n < 33 || memcmp(file, "\x89PNG\r\n\x1a\n", 8)) die("png: signature");
   Image im = { be32(file + 16), be32(file + 20), file[25] == 6, 0 };
-  if (file[24] != 8 || (file[25] != 2 && file[25] != 6) || file[28]) die("png: formato no soportado");
+  if (file[24] != 8 || (file[25] != 2 && file[25] != 6) || file[28]) die("png: unsupported format");
   size_t zn = 0;
   for (size_t p = 8; p + 12 <= n;) {
     size_t len = be32(file + p); if (p + 12 + len > n) die("png: chunk");
@@ -203,7 +203,7 @@ Image png_read(const char *path) {
   return im;
 }
 
-// ---------- Deflate: LZ77 voraz de una sonda + Huffman dinámico ----------
+// ---------- Deflate: greedy single-probe LZ77 + dynamic Huffman ----------
 #define BLOCK 65536
 static int cmp_u32(const void *a, const void *b) { uint32_t x = *(const uint32_t *)a, y = *(const uint32_t *)b; return (x > y) - (x < y); }
 static void huff(const uint32_t *freq, int n, int max, uint8_t *len, uint16_t *code) {
@@ -224,7 +224,7 @@ static void huff(const uint32_t *freq, int n, int max, uint8_t *len, uint16_t *c
       }
       w[end] = s;
     }
-    uint32_t *depth = w; depth[2 * m - 2] = 0; // reutiliza w como profundidad
+    uint32_t *depth = w; depth[2 * m - 2] = 0; // reuses w as depth
     for (int i = 2 * m - 3; i >= 0; i--) { depth[i] = depth[parent[i]] + 1; if (i < m) count[depth[i] > (uint32_t)max ? max : depth[i]]++; }
     uint32_t total = 0;
     for (int l = 1; l <= max; l++) total += count[l] << (max - l);
@@ -243,13 +243,13 @@ typedef struct { uint8_t *out; size_t pos; uint64_t acc; uint32_t cnt; } Wr;
 static inline void put(Wr *w, uint64_t v, uint32_t n) { w->acc |= v << w->cnt; w->cnt += n; }
 static inline void flush(Wr *w) { memcpy(w->out + w->pos, &w->acc, 8); w->pos += w->cnt >> 3; w->acc >>= w->cnt & 56; w->cnt &= 7; }
 static inline uint32_t log2u(uint32_t v) { return 31 - __builtin_clz(v); }
-static inline uint32_t len_code(uint32_t l) { // l = longitud - 3
+static inline uint32_t len_code(uint32_t l) { // l = length - 3
   if (l < 8) return 257 + l;
   if (l == 255) return 285;
   uint32_t k = log2u(l); return 253 + k * 4 + (l >> (k - 2) & 3);
 }
 static inline uint32_t len_extra(uint32_t l) { return l < 8 || l == 255 ? 0 : log2u(l) - 2; }
-static inline uint32_t dist_code(uint32_t d) { if (d < 4) return d; uint32_t k = log2u(d); return 2 * k + (d >> (k - 1) & 1); } // d = distancia - 1
+static inline uint32_t dist_code(uint32_t d) { if (d < 4) return d; uint32_t k = log2u(d); return 2 * k + (d >> (k - 1) & 1); } // d = distance - 1
 static inline uint32_t dist_extra(uint32_t d) { return d < 4 ? 0 : log2u(d) - 1; }
 
 static void write_block(Wr *w, const uint32_t *tok, size_t n, int last) {
@@ -265,7 +265,7 @@ static void write_block(Wr *w, const uint32_t *tok, size_t n, int last) {
   while (hl > 257 && !ll[hl - 1]) hl--;
   while (hd > 1 && !dl[hd - 1]) hd--;
   uint8_t all[316]; memcpy(all, ll, hl); memcpy(all + hl, dl, hd);
-  uint16_t rle[316]; int m = 0; // símbolo | extra << 8
+  uint16_t rle[316]; int m = 0; // symbol | extra << 8
   for (int i = 0, tot = hl + hd; i < tot;) {
     int v = all[i], r = 1;
     while (i + r < tot && all[i + r] == v) r++;
@@ -340,13 +340,13 @@ static size_t deflate_zlib(const uint8_t *in, size_t n, uint8_t *out) {
   return w.pos + 4;
 }
 
-static size_t chunk(uint8_t *out, size_t p, const char *tag, size_t len) { // datos ya en out+p+8
+static size_t chunk(uint8_t *out, size_t p, const char *tag, size_t len) { // data already in out+p+8
   put_be32(out + p, len); memcpy(out + p + 4, tag, 4);
   put_be32(out + p + 8 + len, crc32(out + p + 4, len + 4));
   return p + 12 + len;
 }
 
-void png_save(const char *path, const Image *im) { // filtro Up fijo en todas las filas
+void png_save(const char *path, const Image *im) { // fixed Up filter on every row
   size_t bpp = im->alpha ? 4 : 3, row = im->w * bpp, stride = row + 1, rn = stride * im->h;
   uint8_t *raw = xmalloc(rn), *a = calloc(row, 1), *b = xmalloc(row);
   for (size_t y = 0; y < im->h; y++) {
@@ -370,9 +370,9 @@ void png_save(const char *path, const Image *im) { // filtro Up fijo en todas la
   free(raw); free(a); free(b); free(out);
 }
 
-// ---------- Kernel: gaussiano separable en punto fijo, AVX2 ----------
-// Vertical u8 -> i16 (Q6) a una única fila temporal con bordes replicados; horizontal i16 -> u8.
-// Pesos Q14 de 31 taps plegados por simetría en 16 términos = 8 parejas para vpmaddwd.
+// ---------- Kernel: fixed-point separable Gaussian, AVX2 ----------
+// Vertical u8 -> i16 (Q6) into a single temporary row with replicated edges; horizontal i16 -> u8.
+// Q14 weights for 31 taps, folded by symmetry into 16 terms = 8 pairs for vpmaddwd.
 static void weights(int16_t wt[16]) {
   double g[16], s = 0; int sum = 0;
   for (int i = 0; i <= RADIUS; i++) { g[i] = exp(-(i * i) / (2 * SIGMA * SIGMA)); s += i ? 2 * g[i] : g[i]; }
@@ -382,7 +382,7 @@ static void weights(int16_t wt[16]) {
 
 uint8_t *blur(const uint8_t *src, uint32_t w, uint32_t h, uint8_t *reuse) {
   size_t row = (size_t)w * 4;
-  if (row < 16) die("imagen demasiado estrecha");
+  if (row < 16) die("image too narrow");
   uint8_t *dst = reuse ? reuse : xmalloc(row * h);
   int16_t wt[16]; weights(wt);
   __m256i wv[8];

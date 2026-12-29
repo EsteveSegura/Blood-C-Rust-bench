@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Cronometra: ROUNDS vueltas; en cada una se ejecutan todas las variantes en orden rotado, fijadas a un núcleo."""
+"""Timing: ROUNDS rounds; each one runs every variant in shuffled order, pinned to one core."""
 import os, sys, csv, time, glob, random
 ROUNDS = int(os.environ.get("ROUNDS", 12)); CORE = int(os.environ.get("CORE", 2)); OUT = "/dev/shm/bench-out"
 IMGS = [glob.glob(f"images/{i}_*.png")[0] for i in ("00", "01", "39", "46")]
-# nombre: (binario, entorno, ¿full?)
+# name: (binary, environment, full?)
 V = {
   "c_simple": ("c_simple", {}, 1), "c_simple_v3": ("c_simple_v3", {}, 1), "rust_simple": ("rust_simple", {}, 1), "rust_simple_v3": ("rust_simple_v3", {}, 1),
   "blood_simple": ("blood_simple", {}, 1), "blood_simple_generic": ("blood_simple_generic", {}, 1),
@@ -19,7 +19,7 @@ def run(binary, env, args):
     os.close(w); data = b""
     while c := os.read(r, 65536): data += c
     os.close(r); _, st, ru = os.wait4(pid, 0); wall = time.perf_counter_ns() - t0
-    if st: sys.exit(f"{binary} falló: {st}")
+    if st: sys.exit(f"{binary} failed: {st}")
     return wall, ru, [l.split(",") for l in data.decode().splitlines()]
 
 def steal():
@@ -29,10 +29,10 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True); os.makedirs("results", exist_ok=True); os.sched_setaffinity(0, {(CORE + 1) % os.cpu_count()})
     for p in IMGS: open(p, "rb").read()
     names = list(V); random.seed(1)
-    fp = csv.writer(open("results/process.csv", "w")); fp.writerow("vuelta variante wall_ns user_s sys_s maxrss_kb steal_pct".split())
-    fs = csv.writer(open("results/stages.csv", "w")); fs.writerow("vuelta variante imagen decode_ns blur_ns encode_ns bytes_png".split())
-    fk = csv.writer(open("results/kernel.csv", "w")); fk.writerow("vuelta variante imagen ns".split())
-    for r in range(-1, ROUNDS): # vuelta -1: calentamiento, se descarta
+    fp = csv.writer(open("results/process.csv", "w")); fp.writerow("round variant wall_ns user_s sys_s maxrss_kb steal_pct".split())
+    fs = csv.writer(open("results/stages.csv", "w")); fs.writerow("round variant image decode_ns blur_ns encode_ns png_bytes".split())
+    fk = csv.writer(open("results/kernel.csv", "w")); fk.writerow("round variant image ns".split())
+    for r in range(-1, ROUNDS): # round -1: warm-up, discarded
         order = names[:]; random.shuffle(order)
         for n in order:
             b, env, full = V[n]
@@ -41,6 +41,6 @@ if __name__ == "__main__":
                 if r >= 0:
                     fp.writerow([r, n, wall, f"{ru.ru_utime:.4f}", f"{ru.ru_stime:.4f}", ru.ru_maxrss, f"{100*(s1[0]-s0[0])/max(1,s1[1]-s0[1]):.2f}"])
                     for x in rows: fs.writerow([r, n, *x[1:], os.path.getsize(f"{OUT}/{x[1]}")])
-            if r >= 0: # kernel: el propio binario hace una pasada de calentamiento por imagen
+            if r >= 0: # kernel: the binary itself does one warm-up pass per image
                 for x in run(b, env, ["kernel", "1", *IMGS])[2]: fk.writerow([r, n, x[1], x[3]])
-        print(f"vuelta {r} hecha", flush=True)
+        print(f"round {r} done", flush=True)

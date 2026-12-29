@@ -1,4 +1,4 @@
-// C "como lo haría cualquiera": libpng + gaussiano separable de libro en float.
+// C "the way anyone would write it": libpng + textbook separable Gaussian in float.
 #include "common.h"
 #include <math.h>
 #include <png.h>
@@ -29,7 +29,7 @@ void png_save(const char *path, const Image *im) {
   png_infop info = png_create_info_struct(p);
   if (setjmp(png_jmpbuf(p))) die("libpng write");
   png_init_io(p, f);
-  // Control opcional: PNG_LEVEL=1 baja el esfuerzo de zlib. Sin ella, los valores por defecto.
+  // Optional control: PNG_LEVEL=1 lowers zlib effort. Without it, the defaults.
   const char *lv = getenv("PNG_LEVEL"); if (lv) png_set_compression_level(p, atoi(lv));
   png_set_IHDR(p, info, im->w, im->h, 8, im->alpha ? PNG_COLOR_TYPE_RGBA : PNG_COLOR_TYPE_RGB, PNG_INTERLACE_NONE, PNG_COMPRESSION_TYPE_DEFAULT, PNG_FILTER_TYPE_DEFAULT);
   png_write_info(p, info);

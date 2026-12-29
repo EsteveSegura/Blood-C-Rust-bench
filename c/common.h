@@ -1,4 +1,4 @@
-// CLI y cronometraje compartidos por las dos versiones C.
+// CLI and timing shared by both C versions.
 #pragma once
 #include <stdint.h>
 #include <stdio.h>
@@ -6,20 +6,20 @@
 #include <string.h>
 #include <time.h>
 #define SIGMA 5.0
-#define RADIUS 15 /* 31 taps: lo que calcula el crate `image` para sigma=5 */
-typedef struct { uint32_t w, h; int alpha; uint8_t *px; } Image; // siempre RGBA8 en memoria
+#define RADIUS 15 /* 31 taps: what the `image` crate computes for sigma=5 */
+typedef struct { uint32_t w, h; int alpha; uint8_t *px; } Image; // always RGBA8 in memory
 static inline uint64_t now_ns(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1000000000ull + t.tv_nsec; }
 static inline void die(const char *m) { fprintf(stderr, "error: %s\n", m); exit(1); }
 static inline void *xmalloc(size_t n) { void *p = malloc(n ? n : 1); if (!p) die("malloc"); return p; }
 
 Image png_read(const char *path);
 void png_save(const char *path, const Image *im);
-uint8_t *blur(const uint8_t *src, uint32_t w, uint32_t h, uint8_t *reuse); // reuse: buffer previo o NULL
+uint8_t *blur(const uint8_t *src, uint32_t w, uint32_t h, uint8_t *reuse); // reuse: previous buffer or NULL
 
-// full OUTDIR a.png b.png ...   -> "full,<fichero>,<ns decode>,<ns blur>,<ns encode>"
-// kernel N a.png b.png ...      -> "kernel,<fichero>,<rep>,<ns>"
+// full OUTDIR a.png b.png ...   -> "full,<file>,<ns decode>,<ns blur>,<ns encode>"
+// kernel N a.png b.png ...      -> "kernel,<file>,<rep>,<ns>"
 int main(int argc, char **argv) {
-  if (argc < 4) die("uso: full OUTDIR png... | kernel N png...");
+  if (argc < 4) die("usage: full OUTDIR png... | kernel N png...");
   int full = !strcmp(argv[1], "full");
   for (int i = 3; i < argc; i++) {
     const char *base = strrchr(argv[i], '/'); base = base ? base + 1 : argv[i];
@@ -37,7 +37,7 @@ int main(int argc, char **argv) {
       free(out);
     } else {
       uint8_t *out = NULL;
-      for (int r = -1; r < atoi(argv[2]); r++) { // r = -1: calentamiento
+      for (int r = -1; r < atoi(argv[2]); r++) { // r = -1: warm-up
         uint64_t a = now_ns();
         out = blur(im.px, im.w, im.h, out);
         uint64_t b = now_ns();

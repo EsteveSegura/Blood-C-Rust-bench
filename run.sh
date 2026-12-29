@@ -1,7 +1,7 @@
 #!/bin/bash
-# Reproduce todo. En la máquina Linux x86-64 de medida:   ./run.sh
-# Desde otro equipo, por SSH (sincroniza, ejecuta y trae results/): ./run.sh root@HOST
-# Pasos sueltos: ./run.sh "" setup images build verify bench report
+# Reproduces everything. On the Linux x86-64 measurement machine:   ./run.sh
+# From another machine, over SSH (syncs, runs and brings back results/): ./run.sh root@HOST
+# Individual steps: ./run.sh "" setup images build verify bench report
 set -euo pipefail
 cd "$(dirname "$0")"
 if [ -n "${1:-}" ]; then

@@ -1,8 +1,8 @@
-//! Rust "como lo haría cualquiera": crate `image` para todo (PNG y blur), perfil release sin tocar.
+//! Rust "the way anyone would write it": `image` crate for everything (PNG and blur), untouched release profile.
 use image::DynamicImage;
 use std::{env, path::Path, time::Instant};
 
-/// Control (BLUR=naive): el mismo bucle de libro que c/simple.c y blood-simple, en Rust seguro.
+/// Control (BLUR=naive): the same textbook loop as c/simple.c and blood-simple, in safe Rust.
 fn naive(src: &[u8], w: usize, h: usize) -> Vec<u8> {
     const R: isize = 15;
     let mut k = [0f32; 31];
@@ -45,13 +45,13 @@ fn blur(img: &DynamicImage) -> DynamicImage {
 
 fn main() {
     let args: Vec<String> = env::args().collect();
-    if args.len() < 4 { panic!("uso: full OUTDIR png... | kernel N png...") }
+    if args.len() < 4 { panic!("usage: full OUTDIR png... | kernel N png...") }
     for path in &args[3..] {
         let base = Path::new(path).file_name().unwrap().to_str().unwrap();
         let t0 = Instant::now();
         let img = image::open(path).unwrap();
         let alpha = img.color().has_alpha();
-        let img = DynamicImage::ImageRgba8(img.into_rgba8()); // RGBA8 en memoria, como C y Blood
+        let img = DynamicImage::ImageRgba8(img.into_rgba8()); // RGBA8 in memory, like C and Blood
         let t1 = Instant::now();
         if args[1] == "full" {
             let out = blur(&img);
@@ -61,7 +61,7 @@ fn main() {
             let t3 = Instant::now();
             println!("full,{base},{},{},{}", (t1 - t0).as_nanos(), (t2 - t1).as_nanos(), (t3 - t2).as_nanos());
         } else {
-            for r in -1..args[2].parse::<i32>().unwrap() { // r = -1: calentamiento
+            for r in -1..args[2].parse::<i32>().unwrap() { // r = -1: warm-up
                 let a = Instant::now();
                 let out = blur(&img);
                 let ns = a.elapsed().as_nanos();

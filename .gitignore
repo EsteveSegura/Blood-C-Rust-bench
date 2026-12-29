@@ -1,4 +1,4 @@
-# Compilados
+# Build output
 bin/
 out/
 target/
@@ -6,10 +6,10 @@ target/
 __pycache__/
 *.pyc
 
-# Entrada regenerable con scripts/gen_images.py
+# Input, can be regenerated with scripts/gen_images.py
 images/
 
-# Secretos y sistema
+# Secrets and system files
 .env*
 *.pem
 *.key

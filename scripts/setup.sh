@@ -1,5 +1,5 @@
 #!/bin/bash
-# Instala toolchains en Ubuntu 24.04 x64. Idempotente.
+# Installs the toolchains on Ubuntu 24.04 x64. Idempotent.
 set -eux
 export DEBIAN_FRONTEND=noninteractive
 while fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1; do sleep 3; done

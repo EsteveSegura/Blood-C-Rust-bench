@@ -1,6 +1,6 @@
-fecha: 2026-12-29T17:22:37Z
+date: 2026-12-29T17:22:37Z
 kernel: 6.8.0-155-generic
-SO: Ubuntu 24.04.5 LTS
+OS: Ubuntu 24.04.5 LTS
 CPU: DO-Regular, 4 vCPU
 clang: Ubuntu clang version 21.1.8 (++20251221032922+2078da43e25a-1~exp1~20251221153059.70)
 rustc: rustc 1.101.0 (4fe83d837 2026-12-22)
@@ -9,13 +9,13 @@ blood: blood 0.0.26 (#9278c48e, store vintage #33f2e756)
 libpng: 1.6.43-5ubuntu0.7
 zlib: 1:1.3.dfsg-3.1ubuntu2.3
 crates: fdeflate 0.3.7 flate2 1.2.0 image 0.25.10 miniz_oxide 0.8.9 miniz_oxide 0.9.1 png 0.18.1 zlib-rs 0.6.10
-paquete image de Blood:  name: "image" url: "https://github.com/anomalyco/blood.git" version: "0.1.0" ref: "refs/tags/v0.0.26" -- path: "pkg/image" } ] } 
-flags de clang que usa blood build: -O3 -march=x86-64-v3 -ffp-contract=off -Wno-override-module -ffunction-sections -fdata-sections -faddrsig -Werror=frame-larger-than -ffile-compilation-dir=. -fdebug-compilation-dir=. -fPIC --target=x86_64-unknown-linux-gnu
-instrucciones con ymm en blood_simple: 6893
-instrucciones con ymm en blood_simple_generic: 0
-instrucciones con ymm en blood_rewrite: 1857
-instrucciones con ymm en blood_rewrite_generic: 0
-instrucciones con ymm en c_simple: 0
-instrucciones con ymm en c_simple_v3: 74
-instrucciones con ymm en rust_simple: 3529
-instrucciones con ymm en rust_simple_v3: 64699
+Blood image package:  name: "image" url: "https://github.com/anomalyco/blood.git" version: "0.1.0" ref: "refs/tags/v0.0.26" -- path: "pkg/image" } ] } 
+clang flags used by blood build: -O3 -march=x86-64-v3 -ffp-contract=off -Wno-override-module -ffunction-sections -fdata-sections -faddrsig -Werror=frame-larger-than -ffile-compilation-dir=. -fdebug-compilation-dir=. -fPIC --target=x86_64-unknown-linux-gnu
+instructions using ymm in blood_simple: 6893
+instructions using ymm in blood_simple_generic: 0
+instructions using ymm in blood_rewrite: 1857
+instructions using ymm in blood_rewrite_generic: 0
+instructions using ymm in c_simple: 0
+instructions using ymm in c_simple_v3: 74
+instructions using ymm in rust_simple: 3529
+instructions using ymm in rust_simple_v3: 64699

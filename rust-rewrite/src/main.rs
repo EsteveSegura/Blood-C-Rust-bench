@@ -1,6 +1,6 @@
-//! Rust "reescrito": sin crates. Mismo diseño, constantes y orden de operaciones que c/rewrite.c y
-//! blood/rewrite.blood; los tres generan PNG idénticos byte a byte. Todo es Rust seguro (con sus
-//! comprobaciones de límites) salvo las cargas/escrituras SIMD, cuyos punteros salen de slices ya acotados.
+//! Rust "rewrite": no crates. Same design, constants and order of operations as c/rewrite.c and
+//! blood-rewrite/main.blood; all three produce byte-for-byte identical PNGs. Everything is safe Rust (with its
+//! bounds checks) except the SIMD loads/stores, whose pointers come from already bounded slices.
 use std::arch::x86_64::*;
 use std::{env, fs, path::Path, time::Instant};
 
@@ -13,7 +13,7 @@ fn be32(p: &[u8], i: usize) -> u32 { u32::from_be_bytes(p[i..i + 4].try_into().u
 fn le32(p: &[u8], i: usize) -> u32 { u32::from_le_bytes(p[i..i + 4].try_into().unwrap()) }
 fn le64(p: &[u8], i: usize) -> u64 { u64::from_le_bytes(p[i..i + 8].try_into().unwrap()) }
 
-// ---------- CRC-32 (slicing-by-8) y Adler-32 ----------
+// ---------- CRC-32 (slicing-by-8) and Adler-32 ----------
 static CRC: [[u32; 256]; 8] = {
     let mut t = [[0u32; 256]; 8];
     let mut i = 0;
@@ -45,7 +45,7 @@ fn adler32(p: &[u8]) -> u32 {
 
 // ---------- Inflate ----------
 const FAST: u32 = 11;
-struct Dec { fast: [u16; 1 << FAST], count: [u16; 16], sym: [u16; 288] } // fast: sym<<4 | len, 0 = código largo
+struct Dec { fast: [u16; 1 << FAST], count: [u16; 16], sym: [u16; 288] } // fast: sym<<4 | len, 0 = long code
 fn rev(mut v: u32, n: u32) -> u32 { let mut r = 0; for _ in 0..n { r = r << 1 | (v & 1); v >>= 1 } r }
 impl Dec {
     fn new() -> Dec { Dec { fast: [0; 1 << FAST], count: [0; 16], sym: [0; 288] } }
@@ -82,14 +82,14 @@ impl Dec {
             if code < first + c { return self.sym[(idx + code - first) as usize] as u32 }
             idx += c; first = (first + c) << 1; code <<= 1;
         }
-        panic!("inflate: código inválido")
+        panic!("inflate: invalid code")
     }
 }
-struct Bits<'a> { data: &'a [u8], pos: usize, end: usize, buf: u64, cnt: u32 } // `data` lleva 16 bytes de relleno
+struct Bits<'a> { data: &'a [u8], pos: usize, end: usize, buf: u64, cnt: u32 } // `data` carries 16 bytes of padding
 impl Bits<'_> {
     #[inline(always)]
     fn refill(&mut self) {
-        if self.pos > self.end + 8 { panic!("inflate: fin inesperado") }
+        if self.pos > self.end + 8 { panic!("inflate: unexpected end") }
         self.buf |= le64(self.data, self.pos) << self.cnt; self.pos += ((63 - self.cnt) >> 3) as usize; self.cnt |= 56;
     }
     #[inline(always)]
@@ -114,11 +114,11 @@ fn inflate_zlib(data: &[u8], n: usize, out: &mut [u8]) {
             b.take(b.cnt & 7);
             let mut p = b.pos - (b.cnt >> 3) as usize; b.buf = 0; b.cnt = 0;
             let len = data[p] as usize | (data[p + 1] as usize) << 8; p += 4;
-            assert!(p + len <= n, "inflate: bloque stored");
+            assert!(p + len <= n, "inflate: stored block");
             out[o..o + len].copy_from_slice(&data[p..p + len]); o += len; b.pos = p + len;
             continue;
         }
-        assert!(ty != 3, "inflate: tipo");
+        assert!(ty != 3, "inflate: type");
         let mut len = [0u8; 320];
         if ty == 1 {
             for i in 0..288 { len[i] = if i < 144 { 8 } else if i < 256 { 9 } else if i < 280 { 7 } else { 8 } }
@@ -139,7 +139,7 @@ fn inflate_zlib(data: &[u8], n: usize, out: &mut [u8]) {
                     17 => (0, 3 + b.take(3)),
                     _ => (0, 11 + b.take(7)),
                 };
-                assert!(i + r as usize <= hl + hd, "inflate: longitudes");
+                assert!(i + r as usize <= hl + hd, "inflate: lengths");
                 len[i..i + r as usize].fill(v); i += r as usize;
             }
             dst.build(&len[hl..hl + hd]);
@@ -156,7 +156,7 @@ fn inflate_zlib(data: &[u8], n: usize, out: &mut [u8]) {
             let l = LB[s] as usize + b.take(LX[s] as u32) as usize;
             let ds = dst.sym(&mut b) as usize;
             let d = DB[ds] as usize + b.take(DX[ds] as u32) as usize;
-            assert!(d <= o && o + l <= out.len(), "inflate: rango");
+            assert!(d <= o && o + l <= out.len(), "inflate: range");
             if d >= 8 && o + l + 8 <= out.len() {
                 let mut i = 0;
                 while i < l { let v = le64(out, o - d + i); out[o + i..o + i + 8].copy_from_slice(&v.to_le_bytes()); i += 8 }
@@ -168,7 +168,7 @@ fn inflate_zlib(data: &[u8], n: usize, out: &mut [u8]) {
     assert!(o == out.len() && tail + 4 <= n && be32(data, tail) == adler32(out), "inflate: adler");
 }
 
-// ---------- Decodificador PNG (8 bits, RGB/RGBA, sin entrelazado) ----------
+// ---------- PNG decoder (8-bit, RGB/RGBA, non-interlaced) ----------
 fn unfilter(f: u8, cur: &mut [u8], up: &[u8], bpp: usize) {
     let n = cur.len();
     let up = &up[..n];
@@ -178,7 +178,7 @@ fn unfilter(f: u8, cur: &mut [u8], up: &[u8], bpp: usize) {
         2 => {
             let mut i = 0;
             while i + 32 <= n {
-                unsafe { // i + 32 <= n en ambas slices
+                unsafe { // i + 32 <= n in both slices
                     let v = _mm256_add_epi8(_mm256_loadu_si256(cur.as_ptr().add(i).cast()), _mm256_loadu_si256(up.as_ptr().add(i).cast()));
                     _mm256_storeu_si256(cur.as_mut_ptr().add(i).cast(), v);
                 }
@@ -199,16 +199,16 @@ fn unfilter(f: u8, cur: &mut [u8], up: &[u8], bpp: usize) {
                 cur[i] = cur[i].wrapping_add(p as u8);
             }
         }
-        _ => panic!("png: filtro"),
+        _ => panic!("png: filter"),
     }
 }
 
 fn png_read(path: &str) -> Image {
     let file = fs::read(path).unwrap();
     let n = file.len();
-    assert!(n >= 33 && file.starts_with(b"\x89PNG\r\n\x1a\n"), "png: firma");
+    assert!(n >= 33 && file.starts_with(b"\x89PNG\r\n\x1a\n"), "png: signature");
     let (w, h, alpha) = (be32(&file, 16) as usize, be32(&file, 20) as usize, file[25] == 6);
-    assert!(file[24] == 8 && (file[25] == 2 || file[25] == 6) && file[28] == 0, "png: formato no soportado");
+    assert!(file[24] == 8 && (file[25] == 2 || file[25] == 6) && file[28] == 0, "png: unsupported format");
     let mut idat = Vec::with_capacity(n + 16);
     let mut p = 8;
     while p + 12 <= n {
@@ -236,7 +236,7 @@ fn png_read(path: &str) -> Image {
     Image { w, h, alpha, px }
 }
 
-// ---------- Deflate: LZ77 voraz de una sonda + Huffman dinámico ----------
+// ---------- Deflate: greedy single-probe LZ77 + dynamic Huffman ----------
 const BLOCK: usize = 65536;
 fn huff(freq: &[u32], max: usize, len: &mut [u8], code: &mut [u16]) {
     let mut key = [0u32; 288];
@@ -259,7 +259,7 @@ fn huff(freq: &[u32], max: usize, len: &mut [u8], code: &mut [u16]) {
             }
             w[end] = s;
         }
-        w[2 * m - 2] = 0; // reutiliza w como profundidad
+        w[2 * m - 2] = 0; // reuses w as depth
         for i in (0..2 * m - 2).rev() { w[i] = w[parent[i] as usize] + 1; if i < m { count[(w[i] as usize).min(max)] += 1 } }
         let mut total: u32 = (1..=max).map(|l| count[l] << (max - l)).sum();
         while total > 1 << max {
@@ -287,13 +287,13 @@ impl Wr<'_> {
         self.pos += (self.cnt >> 3) as usize; self.acc >>= self.cnt & 56; self.cnt &= 7;
     }
 }
-fn len_code(l: u32) -> u32 { // l = longitud - 3
+fn len_code(l: u32) -> u32 { // l = length - 3
     if l < 8 { return 257 + l }
     if l == 255 { return 285 }
     let k = l.ilog2(); 253 + k * 4 + (l >> (k - 2) & 3)
 }
 fn len_extra(l: u32) -> u32 { if l < 8 || l == 255 { 0 } else { l.ilog2() - 2 } }
-fn dist_code(d: u32) -> u32 { if d < 4 { return d } let k = d.ilog2(); 2 * k + (d >> (k - 1) & 1) } // d = distancia - 1
+fn dist_code(d: u32) -> u32 { if d < 4 { return d } let k = d.ilog2(); 2 * k + (d >> (k - 1) & 1) } // d = distance - 1
 fn dist_extra(d: u32) -> u32 { if d < 4 { 0 } else { d.ilog2() - 1 } }
 
 fn write_block(w: &mut Wr, tok: &[u32], last: bool) {
@@ -310,7 +310,7 @@ fn write_block(w: &mut Wr, tok: &[u32], last: bool) {
     while hd > 1 && dl[hd - 1] == 0 { hd -= 1 }
     let mut all = [0u8; 316];
     all[..hl].copy_from_slice(&ll[..hl]); all[hl..hl + hd].copy_from_slice(&dl[..hd]);
-    let mut rle: Vec<(u8, u8)> = Vec::with_capacity(316); // (símbolo, extra)
+    let mut rle: Vec<(u8, u8)> = Vec::with_capacity(316); // (symbol, extra)
     let (mut i, tot) = (0, hl + hd);
     while i < tot {
         let v = all[i];
@@ -397,7 +397,7 @@ fn deflate_zlib(data: &[u8], out: &mut [u8]) -> usize {
     pos + 4
 }
 
-fn chunk(out: &mut [u8], p: usize, tag: &[u8; 4], len: usize) -> usize { // datos ya en out[p+8..]
+fn chunk(out: &mut [u8], p: usize, tag: &[u8; 4], len: usize) -> usize { // data already in out[p+8..]
     out[p..p + 4].copy_from_slice(&(len as u32).to_be_bytes());
     out[p + 4..p + 8].copy_from_slice(tag);
     let crc = crc32(&out[p + 4..p + 8 + len]);
@@ -405,7 +405,7 @@ fn chunk(out: &mut [u8], p: usize, tag: &[u8; 4], len: usize) -> usize { // dato
     p + 12 + len
 }
 
-fn png_save(path: &Path, im: &Image) { // filtro Up fijo en todas las filas
+fn png_save(path: &Path, im: &Image) { // fixed Up filter on every row
     let bpp = if im.alpha { 4 } else { 3 };
     let (row, stride) = (im.w * bpp, im.w * bpp + 1);
     let rn = stride * im.h;
@@ -417,7 +417,7 @@ fn png_save(path: &Path, im: &Image) { // filtro Up fijo en todas las filas
         let d = &mut d[1..];
         let mut i = 0;
         while i + 32 <= row {
-            unsafe { // i + 32 <= row, longitud de las tres slices
+            unsafe { // i + 32 <= row, the length of all three slices
                 let v = _mm256_sub_epi8(_mm256_loadu_si256(b.as_ptr().add(i).cast()), _mm256_loadu_si256(a.as_ptr().add(i).cast()));
                 _mm256_storeu_si256(d.as_mut_ptr().add(i).cast(), v);
             }
@@ -438,7 +438,7 @@ fn png_save(path: &Path, im: &Image) { // filtro Up fijo en todas las filas
     fs::write(path, &out[..p]).unwrap();
 }
 
-// ---------- Kernel: gaussiano separable en punto fijo, AVX2 ----------
+// ---------- Kernel: fixed-point separable Gaussian, AVX2 ----------
 fn weights() -> [i16; 16] {
     let g: [f64; 16] = std::array::from_fn(|i| (-((i * i) as f64) / (2.0 * SIGMA * SIGMA)).exp());
     let s = g[0] + 2.0 * g[1..].iter().sum::<f64>();
@@ -455,8 +455,8 @@ fn blur(src: &[u8], w: usize, h: usize, dst: &mut Vec<u8>) {
     dst.resize(row * h, 0);
     let mut tmp = vec![0i16; row + 2 * PAD];
     let wt = weights();
-    // SAFETY: cada carga vertical lee 16 bytes en x <= row-16 de una fila válida; cada carga horizontal
-    // lee 16 i16 en PAD+x±60, dentro de tmp (row + 2*PAD); cada escritura cae en la fila y de dst.
+    // SAFETY: each vertical load reads 16 bytes at x <= row-16 of a valid row; each horizontal load
+    // reads 16 i16 at PAD+x±60, inside tmp (row + 2*PAD); each store lands in row y of dst.
     unsafe {
         let wv: [__m256i; 8] = std::array::from_fn(|k| _mm256_set1_epi32(wt[2 * k] as u16 as i32 | (wt[2 * k + 1] as i32) << 16));
         let (rv, rh) = (_mm256_set1_epi32(1 << 7), _mm256_set1_epi32(1 << 19));
@@ -501,7 +501,7 @@ fn blur(src: &[u8], w: usize, h: usize, dst: &mut Vec<u8>) {
 
 fn main() {
     let args: Vec<String> = env::args().collect();
-    if args.len() < 4 { panic!("uso: full OUTDIR png... | kernel N png...") }
+    if args.len() < 4 { panic!("usage: full OUTDIR png... | kernel N png...") }
     for path in &args[3..] {
         let base = Path::new(path).file_name().unwrap().to_str().unwrap();
         let t0 = Instant::now();
@@ -515,7 +515,7 @@ fn main() {
             let t3 = Instant::now();
             println!("full,{base},{},{},{}", (t1 - t0).as_nanos(), (t2 - t1).as_nanos(), (t3 - t2).as_nanos());
         } else {
-            for r in -1..args[2].parse::<i32>().unwrap() { // r = -1: calentamiento
+            for r in -1..args[2].parse::<i32>().unwrap() { // r = -1: warm-up
                 let a = Instant::now();
                 blur(&im.px, im.w, im.h, &mut out);
                 let ns = a.elapsed().as_nanos();

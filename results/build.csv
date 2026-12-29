@@ -1,4 +1,4 @@
-variante,segundos_compilacion,bytes_binario,bytes_strip
+variant,build_seconds,binary_bytes,stripped_bytes
 c_simple,0.364227770,22408,18960
 c_simple_v3,0.493810138,26504,23056
 c_rewrite,2.182130429,42248,39304

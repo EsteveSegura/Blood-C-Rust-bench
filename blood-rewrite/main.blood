@@ -1,5 +1,5 @@
-/// Blood "reescrito": solo `std`, sin el paquete `image`. Mismo diseño, constantes y orden de
-/// operaciones que c/rewrite.c y rust-rewrite/src/main.rs; los tres generan PNG idénticos byte a byte.
+/// Blood "rewrite": only `std`, without the `image` package. Same design, constants and order of
+/// operations as c/rewrite.c and rust-rewrite/src/main.rs; all three produce byte-for-byte identical PNGs.
 namespace rewrite
 
 struct Image { w: u64, h: u64, alpha: bool, px: Vec<u8> }
@@ -8,7 +8,7 @@ fn be32(p: [u8], i: u64) -> u32 { std.bytes.load_u32_be(p, i) }
 fn le32(p: [u8], i: u64) -> u32 { std.bytes.load_u32_le(p, i) }
 fn le64(p: [u8], i: u64) -> u64 { std.bytes.load_u64_le(p, i) }
 
-// ---------- CRC-32 (slicing-by-8) y Adler-32 ----------
+// ---------- CRC-32 (slicing-by-8) and Adler-32 ----------
 fn crc_tables() -> [u32; 2048] {
     let t = [0u32; 2048]
     for i in 0..256 {
@@ -59,7 +59,7 @@ fn adler32(p: [u8]) -> u32 {
 
 // ---------- Inflate ----------
 const FAST: u64 = 11
-struct Dec { fast: [u16; 2048], count: [u16; 16], sym: [u16; 288] } // fast: sym<<4 | len, 0 = código largo
+struct Dec { fast: [u16; 2048], count: [u16; 16], sym: [u16; 288] } // fast: sym<<4 | len, 0 = long code
 fn Dec.new() -> Dec { Dec { fast: [0u16; 2048], count: [0u16; 16], sym: [0u16; 288] } }
 
 fn rev(v: u32, n: u64) -> u32 {
@@ -103,7 +103,7 @@ fn Dec.build(mut d: Dec, len: [u8]) {
 struct Bits { pos: u64, end: u64, buf: u64, cnt: u64 }
 
 @inline(always) @overflow(wrap)
-fn refill(mut b: Bits, data: [u8]) { // `data` lleva 16 bytes de relleno
+fn refill(mut b: Bits, data: [u8]) { // `data` carries 16 bytes of padding
     assert b.pos <= b.end + 8
     b.buf |= le64(data, b.pos) << b.cnt
     b.pos += (63 - b.cnt) >> 3
@@ -223,8 +223,8 @@ fn inflate_zlib(data: [u8], n: u64, mut out: [u8]) {
     assert o == cap && tail + 4 <= n && be32(data, tail) == adler32(out)
 }
 
-// ---------- Decodificador PNG (8 bits, RGB/RGBA, sin entrelazado) ----------
-/// Fila actual en raw[c..c+n], fila anterior ya desfiltrada en raw[u..u+n].
+// ---------- PNG decoder (8-bit, RGB/RGBA, non-interlaced) ----------
+/// Current row in raw[c..c+n], previous row, already unfiltered, in raw[u..u+n].
 @overflow(wrap)
 fn unfilter(f: u8, mut raw: [u8], c: u64, u: u64, n: u64, bpp: u64) {
     if f == 0 { return }
@@ -280,7 +280,7 @@ fn png_decode(file: [u8]) -> Image {
     let bpp: u64 = if alpha { 4 } else { 3 }
     let row = w * bpp
     let stride = row + 1
-    // Los primeros `row` bytes son la fila de ceros que precede a la primera.
+    // The first `row` bytes are the row of zeros that precedes the first one.
     let raw: Vec<u8> = Vec.filled(row + stride * h, 0)
     let px: Vec<u8> = Vec.filled(w * h * 4, 0)
     {
@@ -308,7 +308,7 @@ fn expand(s: [u8], mut d: [u8], w: u64, alpha: bool) {
     }
 }
 
-// ---------- Deflate: LZ77 voraz de una sonda + Huffman dinámico ----------
+// ---------- Deflate: greedy single-probe LZ77 + dynamic Huffman ----------
 const BLOCK: u64 = 65536
 
 @overflow(wrap)
@@ -337,7 +337,7 @@ fn huff(freq: [u32], max: u64, mut len: [u8], mut code: [u16]) {
             }
             w[end] = s
         }
-        w[2 * m - 2] = 0 // reutiliza w como profundidad
+        w[2 * m - 2] = 0 // reuses w as depth
         let i = 2 * m - 2
         while i > 0 {
             i -= 1
@@ -386,7 +386,7 @@ fn flush(mut w: Wr, mut out: [u8]) {
 @inline(always) @overflow(wrap)
 fn log2u(v: u64) -> u64 { 63 - v.leading_zeros() }
 @inline @overflow(wrap)
-fn len_code(l: u64) -> u64 { // l = longitud - 3
+fn len_code(l: u64) -> u64 { // l = length - 3
     if l < 8 { return 257 + l }
     if l == 255 { return 285 }
     let k = log2u(l)
@@ -395,7 +395,7 @@ fn len_code(l: u64) -> u64 { // l = longitud - 3
 @inline @overflow(wrap)
 fn len_extra(l: u64) -> u64 { if l < 8 || l == 255 { 0 } else { log2u(l) - 2 } }
 @inline @overflow(wrap)
-fn dist_code(d: u64) -> u64 { // d = distancia - 1
+fn dist_code(d: u64) -> u64 { // d = distance - 1
     if d < 4 { return d }
     let k = log2u(d)
     2 * k + ((d >> (k - 1)) & 1)
@@ -428,7 +428,7 @@ fn write_block(mut w: Wr, mut out: [u8], tok: [u32], last: bool) {
     let all = [0u8; 316]
     for i in 0..hl { all[i] = ll[i] }
     for i in 0..hd { all[hl + i] = dl[i] }
-    let rle: Vec<u64> = Vec.with_capacity(316) // símbolo | extra << 8
+    let rle: Vec<u64> = Vec.with_capacity(316) // symbol | extra << 8
     let i: u64 = 0
     let tot = hl + hd
     while i < tot {
@@ -482,7 +482,7 @@ fn write_block(mut w: Wr, mut out: [u8], tok: [u32], last: bool) {
     flush(mut w, mut out)
 }
 
-/// Devuelve la longitud del flujo zlib escrito en `out`.
+/// Returns the length of the zlib stream written to `out`.
 @overflow(wrap)
 fn deflate_zlib(data: [u8], mut out: [u8]) -> u64 {
     let n = data.len()
@@ -541,7 +541,7 @@ fn deflate_zlib(data: [u8], mut out: [u8]) -> u64 {
     w.pos + 4
 }
 
-fn chunk(mut out: [u8], p: u64, tag: [u8; 4], len: u64) -> u64 { // datos ya en out[p+8..]
+fn chunk(mut out: [u8], p: u64, tag: [u8; 4], len: u64) -> u64 { // data already in out[p+8..]
     std.bytes.store_u32_be_slice(mut out, p, len.to_u32())
     for i in 0..4 { out[p + 4 + i] = tag[i] }
     let crc = crc32(out[p + 4..p + 8 + len])
@@ -549,7 +549,7 @@ fn chunk(mut out: [u8], p: u64, tag: [u8; 4], len: u64) -> u64 { // datos ya en 
     p + 12 + len
 }
 
-/// Filtro Up fijo en todas las filas.
+/// Fixed Up filter on every row.
 @overflow(wrap)
 fn filter_up(cur: [u8], up: [u8], mut d: [u8]) {
     let row = cur.len()
@@ -605,7 +605,7 @@ fn png_encode(im: Image) -> Vec<u8> {
     out
 }
 
-// ---------- Kernel: gaussiano separable en punto fijo, AVX2 vía std.simd ----------
+// ---------- Kernel: fixed-point separable Gaussian, AVX2 via std.simd ----------
 const RADIUS: u64 = 15
 const SIGMA: f64 = 5.0
 const PAD: u64 = 60 // RADIUS * 4
@@ -627,7 +627,7 @@ fn weights() -> [i16; 16] {
     wt
 }
 
-/// vpunpcklwd / vpunpckhwd / vpackssdw: std.simd no los nombra; LLVM los reconoce.
+/// vpunpcklwd / vpunpckhwd / vpackssdw: std.simd does not name them; LLVM recognises them.
 @inline(always)
 fn zip_lo(a: simd<i16, 16>, b: simd<i16, 16>) -> simd<i16, 16> {
     let x = a.to_array()
@@ -640,7 +640,7 @@ fn zip_hi(a: simd<i16, 16>, b: simd<i16, 16>) -> simd<i16, 16> {
     let y = b.to_array()
     std.simd.i16x16.from_array([x[4], y[4], x[5], y[5], x[6], y[6], x[7], y[7], x[12], y[12], x[13], y[13], x[14], y[14], x[15], y[15]])
 }
-/// Los carriles ya caben en i16.
+/// The lanes already fit in i16.
 @inline(always)
 fn pack16(lo: simd<i32, 8>, hi: simd<i32, 8>) -> simd<i16, 16> {
     let x = lo.to_array()
@@ -650,9 +650,9 @@ fn pack16(lo: simd<i32, 8>, hi: simd<i32, 8>) -> simd<i16, 16> {
         x[4].to_i16(), x[5].to_i16(), x[6].to_i16(), x[7].to_i16(), y[4].to_i16(), y[5].to_i16(), y[6].to_i16(), y[7].to_i16(),
     ])
 }
-/// 2 x i32x8 (carriles 0..255, en el orden que dejan zip_lo/zip_hi) -> 16 bytes en orden lineal.
-/// Misma técnica que `store_u8lanes16_unpck` del paquete `image`: con from_array + to_u8, LLVM
-/// generaba extracciones byte a byte (vpextrb) y el kernel perdía un tercio de su velocidad.
+/// 2 x i32x8 (lanes 0..255, in the order zip_lo/zip_hi leave them) -> 16 bytes in linear order.
+/// Same technique as `store_u8lanes16_unpck` in the `image` package: with from_array + to_u8, LLVM
+/// generated byte-by-byte extractions (vpextrb) and the kernel lost a third of its speed.
 @inline(always)
 fn pack8(lo: simd<i32, 8>, hi: simd<i32, 8>) -> simd<u8, 16> {
     let buf = [0u8; 32]
@@ -664,8 +664,8 @@ fn pack8(lo: simd<i32, 8>, hi: simd<i32, 8>) -> simd<u8, 16> {
 @inline(always)
 fn ld(src: [u8], at: u64) -> simd<i16, 16> { std.simd.i16x16.widen_u8(std.simd.u8x16.load(src, at)) }
 
-// Las 31 filas se recortan una vez a `row` bytes: con `x + 16 <= row` el compilador demuestra que
-// todas las cargas están dentro y elimina sus comprobaciones. Es el estilo del paquete `image` oficial.
+// The 31 rows are sliced once to `row` bytes: with `x + 16 <= row` the compiler proves that
+// every load is in bounds and removes its checks. This is the style of the official `image` package.
 @overflow(wrap)
 fn vertical(src: [u8], row: u64, up: [u64; 16], dn: [u64; 16], wv: [simd<i16, 16>; 8], mut tmp: [i16]) {
     let c = src[up[0]..up[0] + row]
@@ -721,7 +721,7 @@ fn horizontal(tmp: [i16], row: u64, wv: [simd<i16, 16>; 8], mut d: [u8]) {
     let s = std.simd.i32x8.splat(20)
     let x: u64 = 0
     while x + 16 <= row {
-        let q = tmp[x..x + 136] // PAD a cada lado de 16 elementos: una comprobación para las 31 cargas
+        let q = tmp[x..x + 136] // PAD on each side of 16 elements: one check for all 31 loads
         let a0 = i16x16_at(q, 60); let b0 = i16x16_at(q, 56) + i16x16_at(q, 64)
         let lo = rh + zip_lo(a0, b0).madd(wv[0])
         let hi = rh + zip_hi(a0, b0).madd(wv[0])
@@ -793,7 +793,7 @@ fn run(args: Vec<str>) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoErr
         } else {
             let reps = std.num.parse_u64(args[1]) ?? 1
             let out: Vec<u8> = Vec.filled(im.px.len(), 0)
-            for r in 0..reps + 1 { // r = 0: calentamiento
+            for r in 0..reps + 1 { // r = 0: warm-up
                 let a = std.perf.now_ns()
                 blur(im.px, im.w, im.h, mut out)
                 let ns = std.perf.now_ns() - a
@@ -807,9 +807,9 @@ fn run(args: Vec<str>) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoErr
 pub fn main() -> u8 {
     provide { std.sys.Host } {
         let args = std.os.args()
-        if args.len() < 3 { std.sys.Stdio.eprintln("uso: full OUTDIR png... | kernel N png..."); return 2 }
+        if args.len() < 3 { std.sys.Stdio.eprintln("usage: full OUTDIR png... | kernel N png..."); return 2 }
         try { run(args)?; 0 } catch {
-            std.sys.IoError { path, .. } => { std.sys.Stdio.eprintln("error de E/S: $path"); 1 }
+            std.sys.IoError { path, .. } => { std.sys.Stdio.eprintln("I/O error: $path"); 1 }
         }
     }
 }

@@ -1,4 +1,4 @@
-vuelta,variante,wall_ns,user_s,sys_s,maxrss_kb,steal_pct
+round,variant,wall_ns,user_s,sys_s,maxrss_kb,steal_pct
 0,blood_rewrite_generic,1393594850,1.2864,0.1060,110720,0.18
 0,rust_simple_v3,1798848597,1.6167,0.1810,94116,0.28
 0,blood_simple,8729861580,8.4404,0.2869,215276,0.40

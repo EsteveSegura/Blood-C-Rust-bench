@@ -1,4 +1,4 @@
-vuelta,variante,imagen,decode_ns,blur_ns,encode_ns,bytes_png
+round,variant,image,decode_ns,blur_ns,encode_ns,png_bytes
 0,blood_rewrite_generic,00_photo_rgb_1920x1080.png,71846347,53270943,47254664,1606525
 0,blood_rewrite_generic,01_photo_rgba_1920x1080.png,64963939,66767689,62199994,2041595
 0,blood_rewrite_generic,39_ui_rgba_2560x1440.png,122476920,105206250,97636605,2654086
